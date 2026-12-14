@@ -71,95 +71,57 @@ button{background:white;color:#123d2b;border:0;padding:14px 20px;margin:10px 8px
 
 <script>
 const data = {
-"section1": {
-
-"Food Safety & Compliance": [
-"Compliance courses completed in All Gravy and has confidence in EHO questions.",
-"Has completed Clean, Safe and Legal course on All Gravy.",
-"Daily checks on shelf lives and labelling on products stored in the Kitchen, communicating any concerns with your line manager. Showcases Pride & Passion for our products by protecting quality and sharing what makes them special.",
-"Demonstrates a good understanding of COSHH.",
-"Proficient in how to store allergen products in the kitchn.",
-"Ensures opening and closing checklists are completed daily."
-],
-
-"Health & Safety": [
-"Aware of safety in the kitchen at all times, monitoring and preventing accidents, reporting any concerns with your line manager.",
-"Understands Pest Control – how to prevent pests and reports signs of activity to your line manager.",
-"Understanding what great storage in the walk in fridge and dry store looks like.",
-"Understands fire safety practices, fire evacuation point and fire safety routes."
-],
-
-"Operations": [
-"Reports any equipment and maintenance issues to your line manager.",
-"Ensures deliveries are put away carefully and efficiently."
-]
-
-},
-
-"section2": {
-
-"Guest Experience & Service": [
-"Takes pride and ownership of every piece of prep that the chef assigns daily. Demonstrates Taking ownership by following responsibilities and actions through from start to finish.",
-"Understands how to use the spec Bibles to achieve this.",
-"proficient in supporting the pizzeria and basic knowledge of how to build our sides & salads .",
-"Has good communication with the kitchen & floor team to ensure smooth service. Acts as a Good communicator, adapting their approach clearly and positively to the people around them.",
-"Turns up on time for every shift with a positive mentality to prepare for the shift ahead and supports teammates. Demonstrates our Cares for people behaviour by supporting, coaching and helping others to succeed.",
-],
-
-"Teamwork & Communication": [
-"Contributes to building a great team atmosphere and maintains the culture we are so proud of.",
-"Demonstrates good working relationships with all Pizza Pilgrims colleagues."
-]
-},
-
-"section3": {
-
-"Practical Skills": [
-"Can speak and understand written English.",
-"Able to support the FOH by restocking plates and cutlery in the pizzeria for use with the guests.",
-"Knows how to build and carry out all the batch and prep to specification.",
-"Knows how to dispose of broken glass safely.",
-"Can manage the KP area section during busy periods. Shows Thriving under pressure by staying calm, organised and focused on a great guest experience.",
-],
-
-"Standards": [
-"Never walks past a problem and always takes pride in keeping the pizzeria looking its best.",
-"Is well presented with a clean and correct uniform at all times.",
-"Keeps on top of the taste and KP area throughout the shift and closing."
-]
-},
-
-"section4": {
-
-"The Pizza Pilgrims Story": [
-"Knows the story of the original Pilgrimage.",
-"Knows our founders, who they are and what they do.",
-"Has completed the First Five Shifts course on All Gravy.",
-"Understands our company purpose, our pillars, B Corp and why we do what we do."
-]
-},
-
-"section5": {
-
-"Commercial Awareness": [
-"A basic understanding of how to manage waste and support the head chef in delivering a good food stock. Shows Curiosity and drive by looking for ways to positively impact the commercial success of the business."
-]
-}
+  "section1": [
+    "Compliance courses completed in All Gravy and has confidence in EHO questions.",
+    "Has completed Clean, Safe and Legal course on All Gravy.",
+    "Daily checks on shelf lives and labelling on products stored in the Kitchen, communicating any concerns with your line manager. Showcases Pride & Passion for our products by protecting quality and sharing what makes them special.",
+    "Demonstrates a good understanding of COSHH.",
+    "Proficient in how to store allergen products in the kitchn.",
+    "Ensures opening and closing checklists are completed daily.",
+    "Aware of safety in the kitchen at all times, monitoring and preventing accidents, reporting any concerns with your line manager.",
+    "Understands Pest Control – how to prevent pests and reports signs of activity to your line manager.",
+    "Understanding what great storage in the walk in fridge and dry store looks like.",
+    "Understands fire safety practices, fire evacuation point and fire safety routes.",
+    "Reports any equipment and maintenance issues to your line manager.",
+    "Ensures deliveries are put away carefully and efficiently."
+  ],
+  "section2": [
+    "Takes pride and ownership of every piece of prep that the chef assigns daily. Demonstrates Taking ownership by following responsibilities and actions through from start to finish.",
+    "Understands how to use the spec Bibles to achieve this.",
+    "proficient in supporting the pizzeria and basic knowledge of how to build our sides & salads .",
+    "Has good communication with the kitchen & floor team to ensure smooth service. Acts as a Good communicator, adapting their approach clearly and positively to the people around them.",
+    "Turns up on time for every shift with a positive mentality to prepare for the shift ahead and supports teammates. Demonstrates our Cares for people behaviour by supporting, coaching and helping others to succeed.",
+    "Contributes to building a great team atmosphere and maintains the culture we are so proud of.",
+    "Demonstrates good working relationships with all Pizza Pilgrims colleagues."
+  ],
+  "section3": [
+    "Can speak and understand written English.",
+    "Able to support the FOH by restocking plates and cutlery in the pizzeria for use with the guests.",
+    "Knows how to build and carry out all the batch and prep to specification.",
+    "Knows how to dispose of broken glass safely.",
+    "Can manage the KP area section during busy periods. Shows Thriving under pressure by staying calm, organised and focused on a great guest experience.",
+    "Never walks past a problem and always takes pride in keeping the pizzeria looking its best.",
+    "Is well presented with a clean and correct uniform at all times.",
+    "Keeps on top of the taste and KP area throughout the shift and closing."
+  ],
+  "section4": [
+    "Knows the story of the original Pilgrimage.",
+    "Knows our founders, who they are and what they do.",
+    "Has completed the First Five Shifts course on All Gravy.",
+    "Understands our company purpose, our pillars, B Corp and why we do what we do."
+  ],
+  "section5": [
+    "A basic understanding of how to manage waste and support the head chef in delivering a good food stock. Shows Curiosity and drive by looking for ways to positively impact the commercial success of the business."
+  ]
 };
-function buildSection(sectionId){
-const container=document.getElementById(sectionId);
-const section=data[sectionId];
-for(const heading in section){
-const h=document.createElement("h3");
-h.textContent=heading;
-container.appendChild(h);
-section[heading].forEach(text=>{
-const div=document.createElement("div");
-div.className="item";
-div.innerHTML='<input type="checkbox" class="tick"><span>'+text+'</span>';
-container.appendChild(div);
-});
-}
+function buildSection(sectionId) {
+  const container = document.getElementById(sectionId);
+  data[sectionId].forEach(text => {
+    const div = document.createElement("div");
+    div.className = "item";
+    div.innerHTML = '<input type="checkbox" class="tick"><span>' + text + '</span>';
+    container.appendChild(div);
+  });
 }
 
 Object.keys(data).forEach(buildSection);
