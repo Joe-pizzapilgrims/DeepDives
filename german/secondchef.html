@@ -3,606 +3,241 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Deep Dive – Zweiter Küchenchef</title>
-
 <style>
-body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    background:#dcefdc;
-    color:white;
-}
-
-.page{
-    min-height:100vh;
-    padding:40px;
-    box-sizing:border-box;
-    background:#123d2b;
-    page-break-after:always;
-}
-
-.front{
-    background:
-        linear-gradient(rgba(18,61,43,.75),rgba(18,61,43,.75)),
-        url("../background.png") center/cover no-repeat;
-    text-align:center;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-}
-
-.logo{
-    max-width:220px;
-    margin:0 auto 30px;
-}
-
-.card{
-    background:#1f5c3d;
-    padding:25px;
-    border-radius:12px;
-    margin:20px 0;
-}
-
-h1{
-    font-size:46px;
-    margin:10px 0;
-}
-
-h2{
-    border-bottom:2px solid white;
-    padding-bottom:10px;
-}
-
-h3{
-    margin-top:25px;
-}
-
-input[type=text]{
-    width:100%;
-    padding:12px;
-    margin:8px 0 18px;
-    border:0;
-    border-radius:6px;
-    font-size:16px;
-    box-sizing:border-box;
-}
-
-textarea{
-    width:100%;
-    min-height:180px;
-    padding:15px;
-    font-size:16px;
-    font-family:Arial,sans-serif;
-    border:0;
-    border-radius:8px;
-    box-sizing:border-box;
-    resize:vertical;
-    background:white;
-    color:#222;
-}
-
-.item{
-    display:flex;
-    gap:12px;
-    background:#1f5c3d;
-    margin:8px 0;
-    padding:12px;
-    border-radius:8px;
-}
-
-.item input{
-    transform:scale(1.3);
-}
-
-button{
-    background:white;
-    color:#123d2b;
-    border:0;
-    padding:14px 20px;
-    margin:10px 8px 0 0;
-    border-radius:8px;
-    font-weight:bold;
-    cursor:pointer;
-}
-
-.result{
-    font-size:48px;
-    font-weight:bold;
-}
-
-.back-link{
-    display:inline-block;
-    margin-top:20px;
-    color:white;
-    font-weight:bold;
-    text-decoration:none;
-}
-
-.back-link:hover{
-    text-decoration:underline;
-}
-
-@media(max-width:650px){
-
-    .page{
-        padding:25px 16px;
-    }
-
-    h1{
-        font-size:38px;
-    }
-
-    .item{
-        align-items:flex-start;
-    }
-}
-
-@media print{
-
-    button,
-    .back-link{
-        display:none;
-    }
-
-    .page{
-        min-height:auto;
-    }
-
-    input[type=text],
-    textarea{
-        border:1px solid #aaa;
-    }
-}
+body{margin:0;font-family:Arial,sans-serif;background:#dcefdc;color:white}
+.page{min-height:100vh;padding:40px;box-sizing:border-box;background:#123d2b;page-break-after:always}
+.front{background:linear-gradient(rgba(18,61,43,.75),rgba(18,61,43,.75)),url("../background.jpg") center/cover no-repeat;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.logo{max-width:220px;margin:0 auto 30px}
+.card{background:#1f5c3d;padding:25px;border-radius:12px;margin:20px 0}
+h1{font-size:46px;margin:10px 0}
+h2{border-bottom:2px solid white;padding-bottom:10px}
+input[type=text]{width:100%;padding:12px;margin:8px 0 18px;border:0;border-radius:6px;font-size:16px;box-sizing:border-box}
+textarea{width:100%;min-height:180px;padding:15px;font-size:16px;font-family:Arial,sans-serif;border:0;border-radius:8px;box-sizing:border-box;resize:vertical;background:white;color:#222}
+.item{display:flex;gap:12px;background:#1f5c3d;margin:8px 0;padding:12px;border-radius:8px}
+.item input{transform:scale(1.3)}
+button{background:white;color:#123d2b;border:0;padding:14px 20px;margin:10px 8px 0 0;border-radius:8px;font-weight:bold;cursor:pointer}
+.result{font-size:48px;font-weight:bold}
+@media print{button{display:none}.page{min-height:auto}input[type=text],textarea{border:1px solid #aaa}}
 </style>
+<link rel="stylesheet" href="../academy-theme.css">
 </head>
-
 <body>
 
 <section class="page front">
-
-    <img src="../logo.png" class="logo" alt="Pizza Pilgrims Logo">
-
-    <h1>DEEP DIVE</h1>
-    <h2>ZWEITER KÜCHENCHEF (M/W/D)</h2>
-
-    <div class="card">
-
-        <h2>Was ist ein Deep Dive?</h2>
-
-        <p>
-            Ein Deep Dive ist eine detaillierte Stellenbeschreibung, die Punkt für
-            Punkt erklärt, für welche Aufgaben und Standards deine Position
-            verantwortlich ist. Du kannst ihn jederzeit während deiner Entwicklung
-            nutzen, um zu überprüfen, ob du alle Bereiche deiner Rolle beherrschst,
-            bevor du dich auf den nächsten Karriereschritt vorbereitest.
-        </p>
-
-    </div>
-
-    <div class="card">
-
-        <h2>Wie wird der Deep Dive genutzt?</h2>
-
-        <p>
-            Der Deep Dive kann sowohl als Momentaufnahme als auch als fortlaufendes
-            Entwicklungsdokument verwendet werden. Du kannst ihn ausdrucken,
-            durchlesen und jede Zeile entweder abhaken oder bewerten. Nimm dir
-            gemeinsam mit deiner Führungskraft Zeit, um festzustellen, in welchen
-            Bereichen du bereits besonders stark bist und worauf du dich als
-            Nächstes konzentrieren solltest.
-        </p>
-
-    </div>
-
-    <a class="back-link" href="index.html">← Zurück zu den Positionen</a>
-
+<img src="../logo.png" class="logo" alt="Logo">
+<h1>DEEP DIVE</h1>
+<h2>Zweiter Küchenchef</h2>
+<div class="card">
+<h2>Was ist ein Deep Dive?</h2>
+<p>Im Deep Dive findest du Punkt für Punkt die Aufgaben deiner Rolle. Du kannst jederzeit prüfen, was du bereits sicher beherrschst und was du vor deinem nächsten Entwicklungsschritt noch üben möchtest.</p>
+</div>
+<div class="card">
+<h2>So nutzt du den Deep Dive</h2>
+<p>Nutze den Deep Dive für eine Standortbestimmung oder begleite damit deine Entwicklung über mehrere Schichten. Du kannst ihn ausdrucken und die Punkte abhaken oder nummerieren. Besprich mit deiner Führungskraft, was du schon sicher beherrschst und woran du als Nächstes arbeiten möchtest.</p>
+</div>
 </section>
 
 <section class="page">
-
-    <h2>Grundlegende Angaben</h2>
-
-    <div class="card">
-
-        <label>Name</label>
-        <input type="text">
-
-        <label>Position</label>
-        <input type="text" value="Zweiter Küchenchef (m/w/d)">
-
-        <label>Standort</label>
-        <input type="text">
-
-        <label>Direkte Führungskraft</label>
-        <input type="text">
-
-    </div>
-
+<h2>Angaben zur Beurteilung</h2>
+<div class="card">
+<label>Name</label><input type="text" id="employeeName">
+<label>Position</label><input type="text" id="assessmentType" value="Deep Dive – Zweiter Küchenchef">
+<label>Standort</label><input type="text" id="site">
+<label>Direkte Führungskraft</label><input type="text" id="assessor">
+</div>
 </section>
 
-<section class="page">
-    <h2>Abschnitt 1 – Alles rund um Sicherheit</h2>
-    <div id="section1"></div>
-</section>
+<section class="page"><h2>Abschnitt 1 – Sicherheit</h2><div id="section1"></div></section>
+<section class="page"><h2>Abschnitt 2 – Service und Qualität</h2><div id="section2"></div></section>
+<section class="page"><h2>Abschnitt 3 – Praktische Fähigkeiten</h2><div id="section3"></div></section>
+<section class="page"><h2>Abschnitt 4 – Pizza Pilgrims</h2><div id="section4"></div></section>
+<section class="page"><h2>Abschnitt 5 – Wirtschaftlichkeit</h2><div id="section5"></div></section>
 
 <section class="page">
-    <h2>Abschnitt 2 – Alles rund um Service und Qualität</h2>
-    <div id="section2"></div>
-</section>
-
-<section class="page">
-    <h2>Abschnitt 3 – Praktische Fähigkeiten</h2>
-    <div id="section3"></div>
-</section>
-
-<section class="page">
-    <h2>Abschnitt 4 – Alles rund um Pizza Pilgrims</h2>
-    <div id="section4"></div>
-</section>
-
-<section class="page">
-    <h2>Abschnitt 5 – Alles rund um das Geschäft</h2>
-    <div id="section5"></div>
-</section>
-
-<section class="page">
-
-    <h2>Abschlussübersicht</h2>
-
-    <div class="card">
-
-        <p><strong>Gesamtfortschritt:</strong></p>
-
-        <div class="result" id="score">0%</div>
-
-        <button onclick="calculate()">Ergebnis berechnen</button>
-        <button onclick="window.print()">Drucken / Als PDF speichern</button>
-        <button onclick="resetForm()">Zurücksetzen</button>
-
-    </div>
-
-    <div class="card">
-
-        <h2>Kommentare der Führungskraft</h2>
-
-        <textarea
-            placeholder="Stärken, Beobachtungen und Coaching-Kommentare..."
-        ></textarea>
-
-    </div>
-
-    <div class="card">
-
-        <h2>Nächste Schritte</h2>
-
-        <textarea
-            placeholder="Vereinbarte Maßnahmen, Trainingsschwerpunkte und Termine für die Nachverfolgung..."
-        ></textarea>
-
-    </div>
-
+<h2>Auswertung</h2>
+<div class="card">
+<p><strong>Erfüllungsgrad:</strong></p>
+<div class="result" id="score">0%</div>
+<button onclick="calculate()">Ergebnis berechnen</button>
+<button onclick="window.print()">Drucken / Als PDF speichern</button>
+<button onclick="resetForm()">Zurücksetzen</button>
+<button type="button" onclick="submitAssessment()">Beurteilung im Formular öffnen</button>
+</div>
+<div class="card"><h2>Feedback der Führungskraft</h2><textarea placeholder="Stärken, Beobachtungen und Hinweise zur Entwicklung …" id="developmentFocus"></textarea></div>
+<div class="card"><h2>Nächste Schritte</h2><textarea placeholder="Vereinbarte Maßnahmen, Lernziele und Folgetermine …" id="finalComments"></textarea></div>
 </section>
 
 <script>
 const data = {
-
-"section1": {
-
-"Lebensmittelsicherheit Stufe 2": [
-"Hat den Compliance-Kurs Lebensmittelsicherheit Stufe 2 in All Gravy erfolgreich abgeschlossen.",
-"Kann Fragen zum Gesundheits- und Sicherheitssystem sicher und kompetent beantworten."
-],
-
-"Standort-Audits": [
-"Führt regelmäßige Kontrollgänge durch die Küche durch, um sicherzustellen, dass sie sauber, sicher und gesetzeskonform ist.",
-"Übernimmt Verantwortung für Audits des Auditing Company Systems und unterstützt den Küchenchef dabei, Ergebnisse, Prioritäten und Maßnahmen an das Küchenteam zu kommunizieren.",
-"Versteht die Auditergebnisse und stellt sicher, dass alle erforderlichen Maßnahmen abgeschlossen werden.",
-"Stellt sicher, dass die Pizzeria dauerhaft die höchsten betrieblichen Standards erfüllt, und reagiert sofort auf Probleme, die durch interne Audits, das Auditing Company System oder das Gesundheits- und Sicherheitssystem festgestellt werden."
-],
-
-"Kennzeichnung": [
-"Kontrolliert täglich Haltbarkeitsdaten und die korrekte Kennzeichnung der Produkte.",
-"Coacht Küchenmitarbeiter bei Bedarf und erkennt gefälschte oder unzulässig verlängerte Haltbarkeitsangaben."
-],
-
-"Temperaturkontrollen": [
-"Stellt sicher, dass alle Temperaturaufzeichnungen vollständig und korrekt durchgeführt werden.",
-"Untersucht und bearbeitet falsche oder manipulierte Aufzeichnungen unverzüglich."
-],
-
-"HACCP": [
-"Verfügt über ein umfassendes Verständnis der HACCP-Grundsätze, der Lebensmittelsicherheitsverfahren und der erforderlichen Dokumentation."
-],
-
-"COSHH": [
-"Versteht die COSHH-Anforderungen und stellt sicher, dass das Küchenteam geschult ist und die Vorgaben einhält."
-],
-
-"Gesundheit und Sicherheit": [
-"Stellt sicher, dass alle neuen Mitglieder des Küchenteams während ihrer Einarbeitung die erforderlichen Risikobewertungen durchführen.",
-"Fördert sichere Arbeitsweisen in der gesamten Küche.",
-"Coacht das Team, um Unfälle zu reduzieren und ausgezeichnete Sicherheitsstandards aufrechtzuerhalten."
-],
-
-"Reparaturen und Wartung": [
-"Meldet Gerätefehler und Wartungsprobleme unverzüglich an den Küchenchef oder eine Führungskraft.",
-"Arbeitet bei Bedarf effektiv mit Wartungstechnikern zusammen."
-],
-
-"Lieferungen": [
-"Kontrolliert Lieferungen auf Qualität, Menge und Temperatur.",
-"Kommuniziert mögliche Probleme mit erfahrenen Kollegen, Lieferanten oder dem Food Team."
-],
-
-"Allergien": [
-"Verfügt über ein vollständiges Verständnis des Allergieverfahrens vom Anfang bis zum Ende.",
-"Stellt sicher, dass das Küchenteam die Allergieverfahren versteht und sicher anwenden kann."
-],
-
-"Schädlingsbekämpfung": [
-"Versteht die Verfahren zur Schädlingsbekämpfung und weiß, wie Schädlingsaktivität verhindert werden kann.",
-"Reagiert auf Feststellungen aus Schädlingskontrollberichten und kommuniziert notwendige Maßnahmen an das Management und das Küchenteam."
-],
-
-"Brandschutz": [
-"Versteht die Brandschutzverfahren der Küche sowie Fluchtwege und Sammelpunkte."
-],
-
-"System zur Überwachung der Lebensmittelsicherheit": [
-"Stellt sicher, dass alle täglichen Compliance-Aufzeichnungen vollständig und korrekt ausgefüllt werden.",
-"Delegiert Compliance-Aufgaben, wenn dies angemessen ist.",
-"Trägt dazu bei, in der gesamten Küche hervorragende Lebensmittelsicherheitsstandards aufrechtzuerhalten."
-]
-
-},
-
-"section2": {
-
-"Nur so gut wie unsere letzte Pizza": [
-"Fördert dauerhaft hohe Standards in der Küche.",
-"Stellt sicher, dass jede Pizza die Ausgabe in perfektem Zustand verlässt.",
-"Geht während jedes Services mit gutem Beispiel voran."
-],
-
-"Sei der Experte": [
-"Unterstützt den Küchenchef bei Menüänderungen und stellt sicher, dass Vorbereitung, Bestellung und Training erfolgreich abgeschlossen werden.",
-"Teilt Wissen mit dem Küchenteam, um Lebensmittelqualität und Konsistenz zu verbessern."
-],
-
-"Pizzaqualität": [
-"Stellt sicher, dass jede Pizza den Vorgaben von Pizza Pilgrims entspricht.",
-"Erkennt Fehler und coacht Küchenmitarbeiter, damit sich die Standards kontinuierlich verbessern."
-],
-
-"Steuerung der Ausgabe und des Services": [
-"Zeigt während des Services eine hervorragende Koordination und Kommunikation.",
-"Stellt sicher, dass Speisen zum richtigen Zeitpunkt, bei der richtigen Temperatur und gemäß den Vorgaben ausgegeben werden.",
-"Pflegt während des gesamten Services eine hervorragende Kommunikation mit dem Front-of-House-Team."
-],
-
-"Organisation": [
-"Stellt sicher, dass die Küche vor jeder Schicht vollständig vorbereitet ist.",
-"Organisiert Lagerräume und Kühlbereiche korrekt.",
-"Stellt sicher, dass alle Produkte entsprechend den Gesundheits- und Sicherheitsanforderungen korrekt gekennzeichnet und gelagert werden."
-],
-
-"Besprechung vor der Schicht": [
-"Übernimmt eine aktive Rolle bei den Besprechungen vor der Schicht.",
-"Teilt Wissen, kommuniziert die täglichen Prioritäten und motiviert das Küchenteam."
-],
-
-"Jeder ist ein Gastgeber": [
-"Begrüßt Gäste, wann immer möglich, herzlich und positiv.",
-"Ermutigt das Küchenteam, aktiv zum Gästeerlebnis beizutragen."
-],
-
-"Bearbeitung von Gästebeschwerden": [
-"Bearbeitet Gästebeschwerden zur Lebensmittelqualität sicher und professionell.",
-"Unterstützt Kollegen dabei, Probleme professionell zu lösen."
-],
-
-"Super Kind Bombs": [
-"Sucht nach Möglichkeiten, unvergessliche Gästeerlebnisse zu schaffen.",
-"Fördert aufmerksame und freundliche Gesten im gesamten Küchenteam."
-],
-
-"Ein Team, ein Ziel": [
-"Schafft eine positive und unterstützende Küchenkultur.",
-"Geht mit gutem Beispiel voran und schützt die Kultur von Pizza Pilgrims."
-],
-
-"Kommunikation": [
-"Kommuniziert hervorragend mit dem Küchen-, Front-of-House- und Managementteam."
-]
-
-},
-
-"section3": {
-
-"Teig": [
-"Beherrscht den Umgang mit Teig und professionelle Ausziehtechniken auf Expertenniveau.",
-"Coacht weniger erfahrene Küchenmitarbeiter, damit sie konstanter und sicherer arbeiten."
-],
-
-"Pizza belegen": [
-"Bereitet jede Pizza exakt nach den vorgegebenen Produktspezifikationen zu.",
-"Stellt die korrekte Portionierung und Präsentation der Zutaten sicher.",
-"Arbeitet schnell, ohne Kompromisse bei der Qualität einzugehen."
-],
-
-"Ofenmanagement": [
-"Bedient und kontrolliert den Pizzaofen auch während stark frequentierter Services sicher.",
-"Liefert dauerhaft hervorragende Back- und Garergebnisse.",
-"Unterstützt andere Küchenmitarbeiter bei der Arbeit am Ofen."
-],
-
-"Lebensmittelvorbereitung": [
-"Gewährleistet dauerhaft eine hervorragende Vorbereitung der Lebensmittel.",
-"Stellt sicher, dass alle Zutaten den Vorgaben von Pizza Pilgrims entsprechen.",
-"Coacht weniger erfahrene Teammitglieder zu den Standards der Vorbereitung."
-],
-
-"Ausrüstung": [
-"Verwendet, reinigt und wartet sämtliche Küchengeräte korrekt.",
-"Meldet Wartungsprobleme unverzüglich."
-],
-
-"Messerfertigkeiten": [
-"Zeigt hervorragende Fähigkeiten im sicheren Umgang mit Messern.",
-"Fördert sichere Arbeitsweisen in der gesamten Küche."
-],
-
-"Reinigungsstandards": [
-"Erledigt tägliche, wöchentliche und intensive Reinigungsaufgaben auf außergewöhnlich hohem Niveau.",
-"Hält während jeder Schicht hervorragende Hygienestandards aufrecht."
-],
-
-"System zur Überwachung der Lebensmittelsicherheit": [
-"Füllt Compliance-Aufzeichnungen korrekt aus und überprüft sie.",
-"Unterstützt weniger erfahrene Küchenmitarbeiter bei der Compliance-Dokumentation."
-],
-
-"Zeitmanagement": [
-"Organisiert die Küche vor und während des Services effektiv.",
-"Bleibt auch in stark frequentierten Zeiten ruhig und arbeitet effizient.",
-"Priorisiert Aufgaben so, dass das gesamte Küchenteam optimal unterstützt wird."
-],
-
-"Coaching": [
-"Coacht angehende Pizzabäcker sowie Pizzabäcker auf Stufe 1 und Stufe 2.",
-"Gibt konstruktives Feedback und unterstützt die Entwicklung der Teammitglieder."
-],
-
-"Führung": [
-"Coacht angehende Pizzabäcker, Pizzabäcker auf Stufe 1 und Stufe 2 sowie Senior-Pizzabäcker.",
-"Gibt konstruktives Feedback.",
-"Unterstützt bei Bedarf die Rekrutierung, Einarbeitung und Entwicklung von Teammitgliedern."
-]
-
-},
-
-"section4": {
-
-"Die Pilgerreise": [
-"Versteht die Geschichte von Pizza Pilgrims einschließlich der ursprünglichen Pilgrimage und Pilgrimage 2.0.",
-"Kennt die Gründer, den Unternehmenszweck, die Säulen des Unternehmens und die B-Corp-Verpflichtungen.",
-"Teilt dieses Wissen sicher und verständlich mit dem Team."
-],
-
-"Das Produkt": [
-"Verfügt über Expertenwissen zu Teig, Rezepten, Produktspezifikationen und der Herkunft der Zutaten.",
-"Stellt sicher, dass die Lebensmittelqualität dauerhaft hervorragend bleibt.",
-"Ist ein Vorbild für ausgezeichnetes Produktwissen."
-],
-
-"Unsere Mitarbeitenden": [
-"Versteht die unterstützenden Funktionen der Pizza Base.",
-"Fördert The Academy und unterstützt die Entwicklung weniger erfahrener Küchenmitarbeiter."
-]
-
-},
-
-"section5": {
-
-"Das Geschäft": [
-"Versteht die wichtigsten wirtschaftlichen Kennzahlen, die die Leistung der Küche beeinflussen.",
-"Erkennt, wie Lebensmittelqualität, Abfall, Personaleffizienz und Servicegeschwindigkeit die Geschäftsergebnisse beeinflussen."
-],
-
-"Lebensmittelkosten und Abfall": [
-"Minimiert Lebensmittelabfälle durch hervorragende Vorbereitung, Portionskontrolle und Warenrotation.",
-"Unterstützt den Küchenchef dabei, den Rohertrag zu schützen."
-],
-
-"Deliveroo": [
-"Versteht die Bedeutung von Genauigkeit, Geschwindigkeit und Präsentation bei Deliveroo-Bestellungen.",
-"Unterstützt die Küche dabei, die Deliveroo-Kennzahlen dauerhaft zu erreichen."
-],
-
-"Bewertungen": [
-"Versteht, welchen Einfluss Gästefeedback auf die Geschäftsentwicklung hat.",
-"Übernimmt Verantwortung für die Lebensmittelqualität, um dauerhaft hervorragende Gästebewertungen zu erreichen."
-],
-
-"Führung": [
-"Geht in jeder Schicht mit gutem Beispiel voran.",
-"Unterstützt den Küchenchef bei der Entwicklung des Küchenteams.",
-"Übernimmt Verantwortung dafür, die Standards und die Kultur von Pizza Pilgrims in der Küche aufrechtzuerhalten."
-],
-
-"Führung und Entwicklung": [
-"Handelt als Stellvertretung und rechte Hand des Küchenchefs.",
-"Führt die Küche in Abwesenheit des Küchenchefs sicher und selbstbewusst.",
-"Entwickelt zukünftige Küchenmitarbeiter durch Coaching, Mentoring und regelmäßiges Feedback.",
-"Lebt und schützt jeden Tag die Kultur, Standards und Werte von Pizza Pilgrims."
-]
-
-}
-
+  "section1": [
+    "Hat den Pflichtkurs „Level 2 Food Safety“ auf All Gravy abgeschlossen.",
+    "Kann Fragen zum betrieblichen Sicherheits- und Hygienesystem sicher beantworten.",
+    "Prüft bei regelmäßigen Küchenrundgängen, ob die Küche sauber und sicher ist und die geltenden Vorschriften erfüllt.",
+    "Verantwortet die Audits im System des Auditpartners und unterstützt die Küchenleitung, indem Ergebnisse, Prioritäten und Maßnahmen mit dem Küchenteam besprochen werden.",
+    "Versteht die Auditergebnisse und sorgt dafür, dass alle erforderlichen Maßnahmen umgesetzt werden.",
+    "Hält die betrieblichen Standards auf hohem Niveau und kümmert sich sofort um Mängel, die bei internen Audits auffallen.",
+    "Prüft täglich Haltbarkeit und Kennzeichnung der Produkte.",
+    "Leitet das Küchenteam bei Bedarf an und erkennt manipulierte oder unzulässig verlängerte Haltbarkeitsangaben.",
+    "Sorgt dafür, dass alle Temperaturaufzeichnungen korrekt geführt werden.",
+    "Geht fehlerhaften oder manipulierten Einträgen sofort nach und leitet geeignete Maßnahmen ein.",
+    "Versteht die HACCP-Grundsätze im Detail.",
+    "Kennt die Vorgaben zum Umgang mit Gefahrstoffen und sorgt dafür, dass das Küchenteam geschult ist und sie einhält.",
+    "Stellt sicher, dass neue Mitglieder des Küchenteams bei der Einarbeitung die vorgesehenen Risikobeurteilungen abschließen.",
+    "Coacht das Team, um Unfälle zu reduzieren und hohe Sicherheitsstandards einzuhalten.",
+    "Meldet Gerätedefekte und Wartungsbedarf zeitnah der Küchenleitung oder der zuständigen Führungskraft.",
+    "Arbeitet bei Bedarf gut mit den Wartungstechnikern zusammen.",
+    "Prüft Lieferungen auf Qualität, Menge und Temperatur.",
+    "Meldet Auffälligkeiten an die zuständige Führungskraft, an Lieferanten oder an das Food Team.",
+    "Kennt den Ablauf bei einer Allergiemeldung von Anfang bis Ende.",
+    "Stellt sicher, dass das Küchenteam die Abläufe bei Allergien versteht und sicher anwendet.",
+    "Kennt die Abläufe der Schädlingskontrolle und weiß, wie man einem Befall vorbeugt.",
+    "Bearbeitet Befunde aus Schädlingskontrollberichten und stimmt die Maßnahmen mit Führungskräften und Küchenteam ab.",
+    "Kennt die Brandschutzabläufe in der Küche, die Fluchtwege und die Sammelplätze.",
+    "Sorgt dafür, dass die täglichen Pflichtnachweise korrekt geführt werden.",
+    "Delegiert Pflichtkontrollen, wenn dies sinnvoll ist.",
+    "Trägt in der gesamten Küche zu einem hohen Standard der Lebensmittelsicherheit bei."
+  ],
+  "section2": [
+    "Sorgt in der Küche für gleichbleibend hohe Standards.",
+    "Sorgt dafür, dass jede Pizza den Pass optisch einwandfrei verlässt.",
+    "Kann in der Stoßzeit selbst an der Pizzalinie mitarbeiten und die Schicht so leiten, dass die Wartezeit auf Pizza unter 25 Minuten bleibt.",
+    "Unterstützt die Küchenleitung bei Menüänderungen und sorgt dafür, dass Vorbereitung, Bestellungen und Schulungen rechtzeitig erledigt werden.",
+    "Teilt Wissen mit dem Küchenteam, damit Speisenqualität und Ausführung gleichmäßiger werden. Zeigt „Pride & Passion“, indem die Qualität gesichert und die Besonderheiten der Produkte erklärt werden.",
+    "Stellt sicher, dass jede Pizza den Vorgaben von Pizza Pilgrims entspricht.",
+    "Erkennt Fehler und coacht das Küchenteam, um die Qualität kontinuierlich zu verbessern.",
+    "Koordiniert den Service und kommuniziert klar. Lebt „Good communicator“ in der Abstimmung mit dem Serviceteam.",
+    "Sorgt dafür, dass Speisen zum richtigen Zeitpunkt, mit der richtigen Temperatur und nach Vorgabe die Küche verlassen.",
+    "Hält während des gesamten Service engen Kontakt mit dem Serviceteam.",
+    "Stellt sicher, dass die Küche vor jeder Schicht vollständig vorbereitet ist.",
+    "Organisiert Lager und Kühlbereiche fachgerecht.",
+    "Sorgt dafür, dass alle Produkte entsprechend den Sicherheits- und Hygienevorgaben gekennzeichnet und gelagert werden.",
+    "Beteiligt sich aktiv an Schichtbesprechungen.",
+    "Gibt Wissen weiter, erklärt die Tagesprioritäten und motiviert das Küchenteam.",
+    "Begrüßt Gäste bei jeder Gelegenheit herzlich und freundlich.",
+    "Ermutigt das Küchenteam, zum Gästeerlebnis beizutragen.",
+    "Klärt Gästebeschwerden zur Speisenqualität souverän.",
+    "Unterstützt Kolleginnen und Kollegen dabei, Probleme professionell zu lösen.",
+    "Erkennt Gelegenheiten, Gästen ein besonderes Erlebnis zu bieten.",
+    "Ermutigt das Küchenteam zu aufmerksamen Gesten der Freundlichkeit.",
+    "Fördert ein positives Arbeitsklima, in dem sich das Küchenteam gegenseitig unterstützt.",
+    "Geht mit gutem Beispiel voran und bewahrt die Kultur von Pizza Pilgrims.",
+    "Kommuniziert klar und wirksam mit Küche, Service und Führungsteam."
+  ],
+  "section3": [
+    "Beherrscht den Umgang mit Teig und das Ausziehen der Teiglinge auf hohem Niveau.",
+    "Coacht weniger erfahrene Küchenmitglieder, damit sie sicherer werden und gleichmäßige Ergebnisse erzielen.",
+    "Bereitet jede Pizza genau nach Vorgabe zu.",
+    "Achtet auf die richtigen Zutatenmengen und die vorgegebene Präsentation.",
+    "Arbeitet zügig und sichert dabei die Qualität.",
+    "Bedient den Pizzaofen auch bei hohem Andrang sicher. Lebt „Thriving under pressure“, indem der Fokus auf Ruhe, Organisation und einem guten Gästeerlebnis bleibt.",
+    "Erzielt beim Garen und Backen gleichbleibend sehr gute Ergebnisse.",
+    "Unterstützt andere Küchenmitglieder bei der Arbeit am Ofen.",
+    "Bereitet Speisen durchgehend auf hohem Niveau vor.",
+    "Stellt sicher, dass die Zutaten den Vorgaben von Pizza Pilgrims entsprechen.",
+    "Leitet weniger erfahrene Teammitglieder bei der Vorbereitung nach Vorgabe an.",
+    "Bedient, reinigt und pflegt alle Küchengeräte fachgerecht.",
+    "Meldet Wartungsbedarf zeitnah.",
+    "Beherrscht den fachgerechten Umgang mit Messern sehr gut.",
+    "Fördert sichere Arbeitsweisen in der gesamten Küche.",
+    "Erledigt tägliche und wöchentliche Reinigungsaufgaben sowie Grundreinigungen besonders gründlich.",
+    "Hält die Hygienestandards während jeder Schicht auf hohem Niveau.",
+    "Führt und prüft die vorgeschriebenen Nachweise sorgfältig.",
+    "Unterstützt weniger erfahrene Küchenmitglieder bei der Pflichtdokumentation.",
+    "Organisiert die Küche vor und während des Service effizient.",
+    "Arbeitet auch bei hohem Andrang ruhig und effizient.",
+    "Setzt Prioritäten so, dass das gesamte Küchenteam unterstützt wird.",
+    "Coacht Pizza Chefs der Stufen Trainee, Level 1 und Level 2.",
+    "Gibt konstruktives Feedback und unterstützt die persönliche Entwicklung.",
+    "Coacht Trainees, Level 1 und Level 2 Pizza Chefs sowie Senior Chefs.",
+    "Gibt konstruktives Feedback.",
+    "Unterstützt bei Bedarf die Personalgewinnung, Einarbeitung und Weiterentwicklung."
+  ],
+  "section4": [
+    "Kennt die Geschichte von Pizza Pilgrims einschließlich der ursprünglichen Pilgrimage und der Pilgrimage 2.0.",
+    "Kennt die Gründer, unseren Unternehmenszweck, unsere Säulen und unsere B-Corp-Verpflichtungen.",
+    "Kennt unsere sechs zentralen Verhaltensweisen und kann sie erklären.",
+    "Gibt dieses Wissen sicher an das Team weiter.",
+    "Kennt Teig, Rezepte, Produktvorgaben und die Herkunft der Zutaten im Detail.",
+    "Sichert eine gleichbleibend hohe Speisenqualität.",
+    "Ist mit dem eigenen Produktwissen ein Vorbild für das Team.",
+    "Kennt die unterstützenden Fachbereiche der Pizza Base.",
+    "Fördert die Academy und unterstützt die Entwicklung weniger erfahrener Küchenmitglieder."
+  ],
+  "section5": [
+    "Versteht, wie sich Entscheidungen in der Küche auf die Kosten auswirken.",
+    "Versteht, wie Personalentscheidungen Arbeitsstunden und Personalkosten beeinflussen.",
+    "Erledigt übertragene Aufgaben innerhalb der vereinbarten Fristen.",
+    "Behält Warenverluste und Kosten im eigenen Bereich unter Kontrolle.",
+    "Versteht, warum bei Bestellungen über den Lieferpartner Genauigkeit, Tempo und Präsentation wichtig sind.",
+    "Hilft der Küche, die Kennzahlen des Lieferpartners zuverlässig zu erreichen.",
+    "Versteht, wie Gästefeedback das Geschäftsergebnis beeinflusst.",
+    "Übernimmt Verantwortung für die Speisenqualität und trägt so zu dauerhaft sehr guten Gästebewertungen bei.",
+    "Geht in jeder Schicht mit gutem Beispiel voran.",
+    "Unterstützt die Küchenleitung bei der Weiterentwicklung des Küchenteams.",
+    "Übernimmt Verantwortung dafür, dass die Standards und die Kultur von Pizza Pilgrims in der Küche gelebt werden.",
+    "Übernimmt die Stellvertretung der Küchenleitung.",
+    "Leitet die Küche in Abwesenheit der Küchenleitung souverän.",
+    "Fördert künftige Küchenfachkräfte durch Coaching, Mentoring und regelmäßiges Feedback.",
+    "Lebt und bewahrt die Kultur, Standards und Werte von Pizza Pilgrims jeden Tag."
+  ]
 };
 
-function buildSection(sectionId){
-
-    const container = document.getElementById(sectionId);
-    const section = data[sectionId];
-
-    for(const heading in section){
-
-        const h = document.createElement("h3");
-        h.textContent = heading;
-        container.appendChild(h);
-
-        section[heading].forEach(text => {
-
-            const div = document.createElement("div");
-            div.className = "item";
-
-            div.innerHTML =
-                '<input type="checkbox" class="tick">' +
-                '<span>' + text + '</span>';
-
-            container.appendChild(div);
-
-        });
-    }
+function buildSection(sectionId) {
+  const container = document.getElementById(sectionId);
+  data[sectionId].forEach(text => {
+    const div = document.createElement("div");
+    div.className = "item";
+    div.innerHTML = '<input type="checkbox" class="tick"><span>' + text + '</span>';
+    container.appendChild(div);
+  });
 }
 
 Object.keys(data).forEach(buildSection);
 
 function calculate(){
-
-    const boxes = document.querySelectorAll(".tick");
-    const checked = document.querySelectorAll(".tick:checked");
-
-    const score = boxes.length
-        ? Math.round((checked.length / boxes.length) * 100)
-        : 0;
-
-    document.getElementById("score").textContent = score + "%";
+const boxes=document.querySelectorAll(".tick");
+const checked=document.querySelectorAll(".tick:checked");
+const score=boxes.length?Math.round((checked.length/boxes.length)*100):0;
+document.getElementById("score").textContent=score+"%";
 }
 
 function resetForm(){
-
-    document.querySelectorAll("input").forEach(input => {
-
-        if(input.type === "checkbox"){
-            input.checked = false;
-        }else{
-            input.value = "";
-        }
-
-    });
-
-    document.querySelectorAll("textarea").forEach(area => {
-        area.value = "";
-    });
-
-    document.getElementById("score").textContent = "0%";
+document.querySelectorAll("input").forEach(input=>{if(input.type==="checkbox"){input.checked=false}else{input.value=""}});
+document.querySelectorAll("textarea").forEach(area=>area.value="");
+document.getElementById("assessmentType").value = document.getElementById("assessmentType").defaultValue;
+document.getElementById("score").textContent="0%";
 }
 
-document.addEventListener("change", calculate);
-</script>
+document.addEventListener("change",calculate);
 
+function submitAssessment(){
+calculate();
+const requiredFields=[
+['employeeName','Name'],
+['site','Standort'],
+['assessor','Direkte Führungskraft']
+];
+for(const [id,label] of requiredFields){
+const field=document.getElementById(id);
+if(!field.value.trim()){
+alert('Bitte fülle zuerst das Feld „'+label+'“ aus.');
+field.focus();
+return;
+}
+}
+const url='https://docs.google.com/forms/d/e/1FAIpQLSc6LobBF21L8aySxavieFWM8mViKLyTvT5ENmeQz7gS08TNNA/viewform?usp=pp_url'
++'&entry.621187689='+encodeURIComponent(document.getElementById('employeeName').value)
++'&entry.1662775296='+encodeURIComponent(document.getElementById('assessmentType').value === 'Deep Dive – Zweiter Küchenchef' ? 'Second Chef Deep Dive' : document.getElementById('assessmentType').value)
++'&entry.1250435977='+encodeURIComponent(document.getElementById('site').value)
++'&entry.729805916='+encodeURIComponent(document.getElementById('assessor').value)
++'&entry.767272867='+new Date().toISOString().slice(0,10)
++'&entry.1528918085='+encodeURIComponent(document.getElementById('score').textContent.replace('%',''))
++'&entry.219193441='+encodeURIComponent(document.getElementById('developmentFocus').value)
++'&entry.906034061='+encodeURIComponent(document.getElementById('finalComments').value);
+window.open(url,'_blank');
+}
+
+</script>
 </body>
 </html>

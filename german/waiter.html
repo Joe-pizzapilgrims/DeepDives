@@ -1,140 +1,114 @@
 <!DOCTYPE html>
-<html lang='de'>
+<html lang="de">
 <head>
 <meta charset='UTF-8'>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Deep Dive – Servicemitarbeiter</title>
 <style>
-body{margin:0;font-family:Arial;background:#dcefdc;color:#fff}.page{min-height:100vh;padding:40px;box-sizing:border-box;background:#123d2b;page-break-after:always}.front{background:linear-gradient(rgba(18,61,43,.75),rgba(18,61,43,.75)),url(background.jpg) center/cover;display:flex;flex-direction:column;justify-content:center;text-align:center}.logo{max-width:220px;margin:auto}.card{background:#1f5c3d;padding:25px;border-radius:12px;margin:20px 0}h2{border-bottom:2px solid #fff}input[type=text],textarea{width:100%;padding:12px;border-radius:6px;border:0;box-sizing:border-box}textarea{min-height:180px}.item{display:flex;gap:10px;background:#1f5c3d;padding:10px;margin:8px 0;border-radius:8px}button{padding:12px 18px}
-</style></head><body>
-<section class='page front'><img src='../logo.png' class='logo'><h1>DEEP DIVE</h1><h2>SERVICEMITARBEITER</h2><div class='card'><h2>Was ist ein Deep Dive?</h2><p>Ein Deep Dive ist eine detaillierte Stellenbeschreibung, die Punkt für Punkt erklärt, wofür du in deiner Rolle verantwortlich bist. Während deiner gesamten Laufbahn kannst du alle Bereiche deiner Rolle überprüfen, um sicherzustellen, dass du sie sicher beherrschst, bevor du dich auf den nächsten Karriereschritt vorbereitest.</p></div><div class='card'><h2>So verwendest du den Deep Dive</h2><p>Dieses Dokument kann entweder als Momentaufnahme oder als Arbeitsdokument genutzt werden. Drucke es aus, lies jeden Punkt und hake ihn mit ✓ ab oder nummeriere ihn. Nimm dir gemeinsam mit deiner Führungskraft Zeit, um festzustellen, in welchen Bereichen du bereits besonders stark bist und woran du als Nächstes arbeiten solltest, um dich weiterzuentwickeln und in deiner Rolle wirklich zu glänzen.</p></div></section>
-<section class='page'><h2>Grundlegende Angaben</h2><div class='card'><label>Name</label><input type=text><label>Rolle</label><input type=text value='Servicemitarbeiter'><label>Standort</label><input type=text><label>Direkte Führungskraft</label><input type=text></div></section>
+body{margin:0;font-family:Arial;background:#dcefdc;color:#fff}.page{min-height:100vh;padding:40px;box-sizing:border-box;background:#123d2b;page-break-after:always}.front{background:linear-gradient(rgba(18,61,43,.75),rgba(18,61,43,.75)),url(../background.jpg) center/cover;display:flex;flex-direction:column;justify-content:center;text-align:center}.logo{max-width:220px;margin:auto}.card{background:#1f5c3d;padding:25px;border-radius:12px;margin:20px 0}h2{border-bottom:2px solid #fff}input[type=text],textarea{width:100%;padding:12px;border-radius:6px;border:0;box-sizing:border-box}textarea{min-height:180px}.item{display:flex;gap:10px;background:#1f5c3d;padding:10px;margin:8px 0;border-radius:8px}button{padding:12px 18px}
+</style>
+<link rel="stylesheet" href="../academy-theme.css">
+</head><body>
+<section class='page front'><img src='../logo.png' class='logo'><h1>DEEP DIVE</h1><h2>Servicemitarbeiter</h2><div class='card'><h2>Was ist ein Deep Dive?</h2><p>Im Deep Dive findest du Punkt für Punkt die Aufgaben deiner Rolle. Du kannst jederzeit prüfen, was du bereits sicher beherrschst und was du vor deinem nächsten Entwicklungsschritt noch üben möchtest.</p></div><div class='card'><h2>So nutzt du den Deep Dive</h2><p>Nutze den Deep Dive für eine Standortbestimmung oder begleite damit deine Entwicklung über mehrere Schichten. Du kannst ihn ausdrucken und die Punkte abhaken oder nummerieren. Besprich mit deiner Führungskraft, was du schon sicher beherrschst und woran du als Nächstes arbeiten möchtest.</p></div></section>
+<section class='page'><h2>Angaben zur Beurteilung</h2><div class='card'><label>Name</label><input type=text id="employeeName"><label>Position</label><input type=text id="assessmentType" value="Deep Dive – Servicemitarbeiter"><label>Standort</label><input type=text id="site"><label>Direkte Führungskraft</label><input type=text id="assessor"></div></section>
 <section class='page'><h2>Abschnitt 1 – Sicherheit</h2><div id='section1'></div></section>
 <section class='page'><h2>Abschnitt 2 – Gäste, Service und Qualität</h2><div id='section2'></div></section>
 <section class='page'><h2>Abschnitt 3 – Praktische Fähigkeiten</h2><div id='section3'></div></section>
 <section class='page'><h2>Abschnitt 4 – Pizza Pilgrims</h2><div id='section4'></div></section>
-<section class='page'><h2>Abschnitt 5 – Geschäftliches Verständnis</h2><div id='section5'></div></section>
-<section class='page'><h2>Abschlussübersicht</h2><div class='card'><div id='score' style='font-size:48px'>0%</div><button onclick='calc()'>Berechnen</button><button onclick='window.print()'>Drucken / Als PDF speichern</button><button onclick='resetF()'>Zurücksetzen</button></div><div class='card'><h2>Kommentare der Führungskraft</h2><textarea></textarea></div><div class='card'><h2>Nächste Schritte</h2><textarea></textarea></div></section>
+<section class='page'><h2>Abschnitt 5 – Wirtschaftlichkeit</h2><div id='section5'></div></section>
+<section class='page'><h2>Auswertung</h2><div class='card'><div id='score' style='font-size:48px'>0%</div><button onclick='calc()'>Ergebnis berechnen</button><button onclick='window.print()'>Drucken / Als PDF speichern</button><button onclick='resetF()'>Zurücksetzen</button>
+<button type="button" onclick="submitAssessment()">Beurteilung im Formular öffnen</button></div><div class='card'><h2>Feedback der Führungskraft</h2><textarea id="developmentFocus"></textarea></div><div class='card'><h2>Nächste Schritte</h2><textarea id="finalComments"></textarea></div></section>
 <script>
 const data = {
-"section1": {
-
-"Lebensmittelsicherheit und Compliance": [
-"Hat alle verpflichtenden Kurse in All Gravy abgeschlossen und beantwortet Fragen zu behördlichen Lebensmittelkontrollen sicher.",
-"Hat den Kurs Clean, Safe and Legal in All Gravy abgeschlossen.",
-"Überprüft täglich Haltbarkeitsdaten und Kennzeichnungen von Produkten, die im Gastraum oder an der Bar gelagert werden, zum Beispiel Oliven und Garnituren, und meldet Bedenken an die direkte Führungskraft.",
-"Zeigt ein gutes Verständnis für den sicheren Umgang mit Reinigungs- und Gefahrstoffen.",
-"Kann das Allergieverfahren von Anfang bis Ende korrekt durchführen und achtet dabei auf klare Kommunikation und sorgfältiges Arbeiten.",
-"Stellt sicher, dass die Checklisten für Öffnung und Schließung täglich vollständig ausgefüllt werden."
-],
-
-"Arbeits- und Gesundheitsschutz": [
-"Achtet jederzeit auf Sicherheit in der Küche und im Gastraum, erkennt und verhindert mögliche Unfälle und meldet Bedenken an die direkte Führungskraft.",
-"Versteht die Grundlagen der Schädlingsprävention und meldet Anzeichen eines Befalls an die direkte Führungskraft.",
-"Kennt die Brandschutzmaßnahmen, den Sammelplatz und die Fluchtwege."
-],
-
-"Betriebsabläufe": [
-"Meldet Probleme mit Geräten oder notwendige Reparaturen an die direkte Führungskraft.",
-"Stellt sicher, dass Lieferungen sorgfältig und effizient verräumt werden."
-]
-
-},
-
-"section2": {
-
-"Gästeerlebnis und Service": [
-"Übernimmt Verantwortung für jede Pizza, die den Pass verlässt, und stellt sicher, dass sie genau den Vorgaben entspricht.",
-"Weiß, wie die Pizza Bibles genutzt werden, um diese Standards zu erreichen.",
-"Koordiniert und kommuniziert, damit Speisen zur richtigen Zeit, mit der richtigen Temperatur und entsprechend der Vorgaben ausgegeben und an den richtigen Tisch oder Deliveroo-Fahrer übergeben werden.",
-"Kommuniziert gut mit dem Küchenteam und den Kolleginnen und Kollegen im Service, damit der Ablauf reibungslos funktioniert.",
-"Erscheint pünktlich zu jedem Pre-Shift-Briefing, bereitet sich mit einer positiven Einstellung auf die bevorstehende Schicht vor und unterstützt das Team.",
-"Stellt sicher, dass jede Person, die durch die Tür kommt, freundlich begrüßt wird.",
-"Prüft Reservierungen und platziert Gäste mithilfe unserer Reservierungsplattform.",
-"Kann Gästebeschwerden oder Fragen ruhig, professionell und angemessen bearbeiten, eine Lösung finden und dabei sicherstellen, dass die Führungskraft informiert wird.",
-"Fördert den Einsatz von Super Kind Bombs bei Gästen."
-],
-
-"Teamarbeit und Kommunikation": [
-"Trägt zu einer großartigen Teamatmosphäre bei und unterstützt die Unternehmenskultur, auf die wir stolz sind.",
-"Pflegt gute Arbeitsbeziehungen zu allen Kolleginnen und Kollegen bei Pizza Pilgrims."
-]
-
-},
-
-"section3": {
-
-"Praktische Fähigkeiten": [
-"Kann Englisch sprechen und geschriebene englische Texte verstehen.",
-"Passt den eigenen Kommunikationsstil an, um mit unterschiedlichen Gästen gut in Kontakt zu treten.",
-"Kennt alle Tischnummern, Bereiche, Laufwege in der Pizzeria sowie die hintere Küche.",
-"Weiß, wie alle Getränke auf der Karte entsprechend den Vorgaben zubereitet und präsentiert werden.",
-"Kann ein perfektes Pint Bier zapfen.",
-"Kann ein Fass sicher und effizient wechseln.",
-"Kann Getränketabletts sicher und effizient tragen.",
-"Weiß, wie zerbrochenes Glas sicher entsorgt wird.",
-"Kann Flaschen von Pilgrims Fizz und anderen Weinen korrekt und sicher öffnen."
-],
-
-"Systeme und Geräte": [
-"Kann die Kassensysteme korrekt und effizient bedienen.",
-"Kann die Kartenterminals korrekt und effizient bedienen.",
-"Kann das Deliveroo-Tablet korrekt bedienen und hält die vorgegebenen Abläufe für Fahrer ein.",
-"Weiß, wie die Spülmaschine bedient und gereinigt wird."
-],
-
-"Standards": [
-"Geht nie an einem Problem vorbei und achtet stets darauf, dass die Pizzeria bestmöglich aussieht.",
-"Ist jederzeit gepflegt und trägt eine saubere, vollständige und korrekte Uniform.",
-"Stellt während der gesamten Schicht sicher, dass Gläser und Besteck regelmäßig poliert werden."
-]
-
-},
-
-"section4": {
-
-"Die Geschichte von Pizza Pilgrims": [
-"Kennt die Geschichte der ursprünglichen Pilgrimage und der Pilgrimage 2.0.",
-"Kennt unsere Gründer und weiß, wer sie sind und welche Aufgaben sie haben.",
-"Hat den Kurs First Five Shifts in All Gravy abgeschlossen.",
-"Versteht unseren Unternehmenszweck, unsere Säulen, B Corp und warum wir tun, was wir tun."
-],
-
-"Produktkenntnisse": [
-"Verfügt über ein gutes Verständnis unseres Teigs, unserer Standards und unserer Pizzarezepte.",
-"Kennt die Herkunft und die Geschichten hinter unseren Zutaten.",
-"Kennt unsere Weine, Cocktails, Softdrinks und Kaffees sowie deren jeweilige Vorgaben."
-],
-
-"Unsere Mitarbeitenden": [
-"Versteht den Zweck der Academy und weiß, wie sie das Team und die Pizzeria dabei unterstützt, erfolgreich zu sein."
-]
-
-},
-
-"section5": {
-
-"Kaufmännisches Verständnis": [
-"Versteht in Grundzügen, was gute Ergebnisse bei unseren wirtschaftlichen Kennzahlen ausmacht und wie die eigene Rolle dazu beiträgt, Gäste glücklicher zu machen, damit sie wiederkommen und wir mehr Pizza verkaufen können.",
-"Verfügt über ein gutes Verständnis unserer Deliveroo-Kennzahlen.",
-"Versteht die Bedeutung von Gästefeedback, weiß, wie viele Bewertungen wir pro Woche anstreben, und kennt den Zielwert für eine gute Bewertung."
-]
-
-}
-
+  "section1": [
+    "Hat den Kurs „Clean, Safe and Legal“ auf All Gravy abgeschlossen.",
+    "Prüft täglich Haltbarkeit und Kennzeichnung der Produkte im Service und an der Bar, etwa Oliven und Garnituren, und meldet Auffälligkeiten der Führungskraft. Zeigt „Pride & Passion“, indem die Qualität der Produkte gesichert und ihre Besonderheiten erklärt werden.",
+    "Kennt die Vorgaben zum sicheren Umgang mit Gefahrstoffen.",
+    "Kann den gesamten Ablauf bei einer Allergiemeldung vorführen, kommuniziert dabei klar und führt jeden Schritt sorgfältig aus.",
+    "Sorgt dafür, dass die Checklisten zum Öffnen und Schließen täglich abgearbeitet werden.",
+    "Achtet jederzeit auf die Sicherheit in Küche und Gastraum, erkennt und vermeidet Unfallgefahren und meldet Bedenken der Führungskraft.",
+    "Kennt die Maßnahmen zur Schädlingsvorbeugung und meldet Anzeichen eines Befalls der Führungskraft.",
+    "Geht nach Anweisung sicher mit Chemikalien um.",
+    "Kennt die Brandschutzmaßnahmen, die Fluchtwege und den Sammelplatz.",
+    "Meldet Gerätedefekte und Wartungsbedarf der Führungskraft.",
+    "Räumt Lieferungen sorgfältig und zügig ein.",
+    "Weiß, wie verschüttete Flüssigkeiten sicher beseitigt werden.",
+    "Weiß, wie mit Glasscherben sicher umzugehen ist.",
+    "Hält Geräte wie Gläserspülmaschine und Kaffeemaschine sauber und funktionsfähig."
+  ],
+  "section2": [
+    "Übernimmt Verantwortung für jede Pizza am Pass und prüft mit Sorgfalt, ob sie den Vorgaben entspricht.",
+    "Weiß, wie sich das anhand der Pizza Bibles überprüfen lässt.",
+    "Stimmt sich mit Küche und Serviceteam ab, damit der Service rundläuft.",
+    "Ist bei jeder Schichtbesprechung pünktlich, bereitet sich mit positiver Einstellung auf die Schicht vor und unterstützt das Team. Lebt „Cares for people“, indem andere unterstützt, angeleitet und in ihrer Entwicklung gefördert werden.",
+    "Begrüßt alle Gäste freundlich, sobald sie die Pizzeria betreten.",
+    "Prüft Reservierungen in unserer Buchungsplattform und weist den Gästen ihren Tisch zu.",
+    "Kann bei Fragen und Beschwerden ruhig und sachlich eine Lösung finden und die Schichtleitung auf dem Laufenden halten.",
+    "Ermutigt das Team, Gäste mit Super Kind Bombs zu überraschen.",
+    "Arbeitet mit allen Kolleginnen und Kollegen bei Pizza Pilgrims gut zusammen.",
+    "Passt die Kommunikation an unterschiedliche Gäste an.",
+    "Beherrscht die Bar.",
+    "Beherrscht den Pass.",
+    "Beherrscht den Empfang.",
+    "Beherrscht den Service im Gastraum.",
+    "Kennt alle Speisen und Getränke auf der Karte und kann sie erklären."
+  ],
+  "section3": [
+    "Kann Englisch sprechen und schriftliches Englisch verstehen.",
+    "Kennt alle Tischnummern, Stationen und Laufwege in der Pizzeria sowie den rückwärtigen Küchenbereich.",
+    "Kann alle Getränke der Karte nach Vorgabe zubereiten und servieren.",
+    "Kann ein Pint Bier perfekt zapfen.",
+    "Kann ein Bierfass sicher und zügig wechseln.",
+    "Kann Getränketabletts sicher und zügig tragen.",
+    "Kann Flaschen von Pilgrims Fizz und anderen Weinen fachgerecht und sicher öffnen.",
+    "Bedient die Kassen korrekt und zügig.",
+    "Bedient die Kartenterminals korrekt und zügig.",
+    "Bedient das Tablet des Lieferpartners korrekt und hält die Abläufe bei der Übergabe an den Fahrdienst ein.",
+    "Weiß, wie die Spülmaschine bedient und gereinigt wird.",
+    "Kümmert sich um Probleme, sobald sie auffallen, und hält die Pizzeria in einem einladenden Zustand.",
+    "Tritt gepflegt auf und trägt jederzeit die vorgeschriebene, saubere Arbeitskleidung.",
+    "Sorgt während der gesamten Schicht für polierte Gläser und poliertes Besteck."
+  ],
+  "section4": [
+    "Kennt die Geschichte der ursprünglichen Pilgrimage und der Pilgrimage 2.0.",
+    "Kennt unsere Gründer und ihre Aufgaben.",
+    "Hat den Kurs „First Five Shifts“ auf All Gravy abgeschlossen.",
+    "Versteht unseren Unternehmenszweck, unsere Säulen und B Corp und weiß, warum wir so arbeiten.",
+    "Kennt unseren Teig, unsere Produktvorgaben und Pizzarezepte gut.",
+    "Kennt die Herkunft und die Geschichten hinter unseren Zutaten.",
+    "Kennt unsere Weine, Cocktails, alkoholfreien Getränke und Kaffees sowie die jeweiligen Vorgaben.",
+    "Kennt den Zweck der Academy und weiß, wie sie das Team und die Pizzeria unterstützen kann.",
+    "Kennt den Aufbau der Geschäftsleitung rund um Gavin und das Führungsteam.",
+    "Weiß, wer am eigenen Standort die Rollen MP und PP übernimmt."
+  ],
+  "section5": [
+    "Kennt die Kennzahlen unseres Lieferpartners gut.",
+    "Kennt die verschiedenen Umsatzquellen der Pizzeria, etwa Liefergeschäft, Veranstaltungen und Masterclasses.",
+    "Versteht die Bedeutung von Gästefeedback und kennt das Wochenziel für Rezensionen sowie den angestrebten Bewertungsdurchschnitt.",
+    "Versteht die Bestandsführung und warum sie wichtig ist.",
+    "Versteht die Personalplanung und warum sie wichtig ist."
+  ]
 };
 
-for(const id in data){
-let c=document.getElementById(id);
+function buildSection(sectionId) {
+  const container = document.getElementById(sectionId);
+  data[sectionId].forEach(text => {
+    const item = document.createElement("div");
+    item.className = "item";
 
-for(const h in data[id]){
-c.innerHTML+=`<h3>${h}</h3>`;
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.className = "tick";
 
-data[id][h].forEach(t=>{
-c.innerHTML+=`<div class="item"><input type="checkbox" class="tick"><span>${t}</span></div>`;
-});
+    const span = document.createElement("span");
+    span.textContent = text;
+    item.appendChild(checkbox);
+    item.appendChild(span);
+    container.appendChild(item);
+  });
 }
-}
+
+Object.keys(data).forEach(buildSection);
 
 function calc(){
 let b=document.querySelectorAll(".tick");
@@ -152,8 +126,39 @@ document.querySelectorAll("textarea").forEach(t=>{
 t.value="";
 });
 
+document.getElementById("assessmentType").value = document.getElementById("assessmentType").defaultValue;
 document.getElementById("score").textContent="0%";
 }
 
 document.addEventListener("change",calc);
+
+function submitAssessment(){
+calc();
+const requiredFields=[
+['employeeName','Name'],
+['site','Standort'],
+['assessor','Direkte Führungskraft']
+];
+for(const [id,label] of requiredFields){
+const field=document.getElementById(id);
+if(!field.value.trim()){
+alert('Bitte fülle zuerst das Feld „'+label+'“ aus.');
+field.focus();
+return;
+}
+}
+const url='https://docs.google.com/forms/d/e/1FAIpQLSc6LobBF21L8aySxavieFWM8mViKLyTvT5ENmeQz7gS08TNNA/viewform?usp=pp_url'
++'&entry.621187689='+encodeURIComponent(document.getElementById('employeeName').value)
++'&entry.1662775296='+encodeURIComponent(document.getElementById('assessmentType').value === 'Deep Dive – Servicemitarbeiter' ? 'Waiter Deep Dive' : document.getElementById('assessmentType').value)
++'&entry.1250435977='+encodeURIComponent(document.getElementById('site').value)
++'&entry.729805916='+encodeURIComponent(document.getElementById('assessor').value)
++'&entry.767272867='+new Date().toISOString().slice(0,10)
++'&entry.1528918085='+encodeURIComponent(document.getElementById('score').textContent.replace('%',''))
++'&entry.219193441='+encodeURIComponent(document.getElementById('developmentFocus').value)
++'&entry.906034061='+encodeURIComponent(document.getElementById('finalComments').value);
+window.open(url,'_blank');
+}
+
 </script>
+</body>
+</html>

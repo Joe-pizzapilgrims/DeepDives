@@ -3,432 +3,176 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Deep Dive – Küchenhilfe</title>
-
+<title>Deep Dive – Küchenhilfe (Spülküche und Vorbereitung)</title>
 <style>
-body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    background:#dcefdc;
-    color:white;
-}
-
-.page{
-    min-height:100vh;
-    padding:40px;
-    box-sizing:border-box;
-    background:#123d2b;
-    page-break-after:always;
-}
-
-.front{
-    background:
-        linear-gradient(rgba(18,61,43,.75),rgba(18,61,43,.75)),
-        url("../background.png") center/cover no-repeat;
-    text-align:center;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-}
-
-.logo{
-    max-width:220px;
-    margin:0 auto 30px;
-}
-
-.card{
-    background:#1f5c3d;
-    padding:25px;
-    border-radius:12px;
-    margin:20px 0;
-}
-
-h1{
-    font-size:46px;
-    margin:10px 0;
-}
-
-h2{
-    border-bottom:2px solid white;
-    padding-bottom:10px;
-}
-
-h3{
-    margin-top:25px;
-}
-
-input[type=text]{
-    width:100%;
-    padding:12px;
-    margin:8px 0 18px;
-    border:0;
-    border-radius:6px;
-    font-size:16px;
-    box-sizing:border-box;
-}
-
-textarea{
-    width:100%;
-    min-height:180px;
-    padding:15px;
-    font-size:16px;
-    font-family:Arial,sans-serif;
-    border:0;
-    border-radius:8px;
-    box-sizing:border-box;
-    resize:vertical;
-    background:white;
-    color:#222;
-}
-
-.item{
-    display:flex;
-    gap:12px;
-    background:#1f5c3d;
-    margin:8px 0;
-    padding:12px;
-    border-radius:8px;
-}
-
-.item input{
-    transform:scale(1.3);
-}
-
-button{
-    background:white;
-    color:#123d2b;
-    border:0;
-    padding:14px 20px;
-    margin:10px 8px 0 0;
-    border-radius:8px;
-    font-weight:bold;
-    cursor:pointer;
-}
-
-.result{
-    font-size:48px;
-    font-weight:bold;
-}
-
-.back-link{
-    display:inline-block;
-    margin-top:20px;
-    color:white;
-    font-weight:bold;
-    text-decoration:none;
-}
-
-.back-link:hover{
-    text-decoration:underline;
-}
-
-@media(max-width:650px){
-
-    .page{
-        padding:25px 16px;
-    }
-
-    h1{
-        font-size:38px;
-    }
-
-    .item{
-        align-items:flex-start;
-    }
-}
-
-@media print{
-
-    button,
-    .back-link{
-        display:none;
-    }
-
-    .page{
-        min-height:auto;
-    }
-
-    input[type=text],
-    textarea{
-        border:1px solid #aaa;
-    }
-}
+body{margin:0;font-family:Arial,sans-serif;background:#dcefdc;color:white}
+.page{min-height:100vh;padding:40px;box-sizing:border-box;background:#123d2b;page-break-after:always}
+.front{background:linear-gradient(rgba(18,61,43,.75),rgba(18,61,43,.75)),url("../background.jpg") center/cover no-repeat;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.logo{max-width:220px;margin:0 auto 30px}
+.card{background:#1f5c3d;padding:25px;border-radius:12px;margin:20px 0}
+h1{font-size:46px;margin:10px 0}
+h2{border-bottom:2px solid white;padding-bottom:10px}
+h3{margin-top:25px}
+input[type=text]{width:100%;padding:12px;margin:8px 0 18px;border:0;border-radius:6px;font-size:16px;box-sizing:border-box}
+textarea{width:100%;min-height:180px;padding:15px;font-size:16px;font-family:Arial,sans-serif;border:0;border-radius:8px;box-sizing:border-box;resize:vertical;background:white;color:#222}
+.item{display:flex;gap:12px;background:#1f5c3d;margin:8px 0;padding:12px;border-radius:8px}
+.item input{transform:scale(1.3)}
+button{background:white;color:#123d2b;border:0;padding:14px 20px;margin:10px 8px 0 0;border-radius:8px;font-weight:bold;cursor:pointer}
+.result{font-size:48px;font-weight:bold}
+@media print{button{display:none}.page{min-height:auto}input[type=text],textarea{border:1px solid #aaa}}
 </style>
+<link rel="stylesheet" href="../academy-theme.css">
 </head>
-
 <body>
 
 <section class="page front">
-
-    <img src="../logo.png" class="logo" alt="Pizza Pilgrims Logo">
-
-    <h1>DEEP DIVE</h1>
-    <h2>KÜCHENHILFE / VORBEREITUNG (M/W/D)</h2>
-
-    <div class="card">
-
-        <h2>Was ist ein Deep Dive?</h2>
-
-        <p>
-            Ein Deep Dive ist eine detaillierte Stellenbeschreibung, die Punkt für
-            Punkt erklärt, für welche Aufgaben und Standards deine Position
-            verantwortlich ist. Du kannst ihn jederzeit während deiner Entwicklung
-            nutzen, um zu überprüfen, ob du alle Bereiche deiner Rolle beherrschst,
-            bevor du dich auf den nächsten Karriereschritt vorbereitest.
-        </p>
-
-    </div>
-
-    <div class="card">
-
-        <h2>Wie wird der Deep Dive genutzt?</h2>
-
-        <p>
-            Der Deep Dive kann sowohl als Momentaufnahme als auch als fortlaufendes
-            Entwicklungsdokument verwendet werden. Du kannst ihn ausdrucken,
-            durchlesen und jede Zeile entweder abhaken oder bewerten. Nimm dir
-            gemeinsam mit deiner Führungskraft Zeit, um festzustellen, in welchen
-            Bereichen du bereits besonders stark bist und worauf du dich als
-            Nächstes konzentrieren solltest.
-        </p>
-
-    </div>
-
-    <a class="back-link" href="index.html">← Zurück zu den Positionen</a>
-
+<img src="../logo.png" class="logo" alt="Logo">
+<h1>DEEP DIVE</h1>
+<h2>Küchenhilfe (Spülküche und Vorbereitung)</h2>
+<div class="card">
+<h2>Was ist ein Deep Dive?</h2>
+<p>Im Deep Dive findest du Punkt für Punkt die Aufgaben deiner Rolle. Du kannst jederzeit prüfen, was du bereits sicher beherrschst und was du vor deinem nächsten Entwicklungsschritt noch üben möchtest.</p>
+</div>
+<div class="card">
+<h2>So nutzt du den Deep Dive</h2>
+<p>Nutze den Deep Dive für eine Standortbestimmung oder begleite damit deine Entwicklung über mehrere Schichten. Du kannst ihn ausdrucken und die Punkte abhaken oder nummerieren. Besprich mit deiner Führungskraft, was du schon sicher beherrschst und woran du als Nächstes arbeiten möchtest.</p>
+</div>
 </section>
 
 <section class="page">
-
-    <h2>Grundlegende Angaben</h2>
-
-    <div class="card">
-
-        <label>Name</label>
-        <input type="text">
-
-        <label>Position</label>
-        <input type="text" value="Küchenhilfe / Vorbereitung (m/w/d)">
-
-        <label>Standort</label>
-        <input type="text">
-
-        <label>Direkte Führungskraft</label>
-        <input type="text">
-
-    </div>
-
+<h2>Angaben zur Beurteilung</h2>
+<div class="card">
+<label>Name</label><input type="text" id="employeeName">
+<label>Position</label><input type="text" id="assessmentType" value="Deep Dive – Küchenhilfe (Spülküche und Vorbereitung)">
+<label>Standort</label><input type="text" id="site">
+<label>Direkte Führungskraft</label><input type="text" id="assessor">
+</div>
 </section>
 
-<section class="page">
-    <h2>Abschnitt 1 – Alles rund um Sicherheit</h2>
-    <div id="section1"></div>
-</section>
+<section class="page"><h2>Abschnitt 1 – Sicherheit</h2><div id="section1"></div></section>
+<section class="page"><h2>Abschnitt 2 – Service und Qualität</h2><div id="section2"></div></section>
+<section class="page"><h2>Abschnitt 3 – Praktische Fähigkeiten</h2><div id="section3"></div></section>
+<section class="page"><h2>Abschnitt 4 – Pizza Pilgrims</h2><div id="section4"></div></section>
+<section class="page"><h2>Abschnitt 5 – Wirtschaftlichkeit</h2><div id="section5"></div></section>
 
 <section class="page">
-    <h2>Abschnitt 2 – Alles rund um Service und Qualität</h2>
-    <div id="section2"></div>
-</section>
-
-<section class="page">
-    <h2>Abschnitt 3 – Praktische Fähigkeiten</h2>
-    <div id="section3"></div>
-</section>
-
-<section class="page">
-    <h2>Abschnitt 4 – Alles rund um Pizza Pilgrims</h2>
-    <div id="section4"></div>
-</section>
-
-<section class="page">
-    <h2>Abschnitt 5 – Alles rund um das Geschäft</h2>
-    <div id="section5"></div>
-</section>
-
-<section class="page">
-
-    <h2>Abschlussübersicht</h2>
-
-    <div class="card">
-
-        <p><strong>Gesamtfortschritt:</strong></p>
-
-        <div class="result" id="score">0%</div>
-
-        <button onclick="calculate()">Ergebnis berechnen</button>
-        <button onclick="window.print()">Drucken / Als PDF speichern</button>
-        <button onclick="resetForm()">Zurücksetzen</button>
-
-    </div>
-
-    <div class="card">
-
-        <h2>Kommentare der Führungskraft</h2>
-
-        <textarea
-            placeholder="Stärken, Beobachtungen und Coaching-Kommentare..."
-        ></textarea>
-
-    </div>
-
-    <div class="card">
-
-        <h2>Nächste Schritte</h2>
-
-        <textarea
-            placeholder="Vereinbarte Maßnahmen, Trainingsschwerpunkte und Termine für die Nachverfolgung..."
-        ></textarea>
-
-    </div>
-
+<h2>Auswertung</h2>
+<div class="card">
+<p><strong>Erfüllungsgrad:</strong></p>
+<div class="result" id="score">0%</div>
+<button onclick="calculate()">Ergebnis berechnen</button>
+<button onclick="window.print()">Drucken / Als PDF speichern</button>
+<button onclick="resetForm()">Zurücksetzen</button>
+<button type="button" onclick="submitAssessment()">Beurteilung im Formular öffnen</button>
+</div>
+<div class="card"><h2>Feedback der Führungskraft</h2><textarea placeholder="Stärken, Beobachtungen und Hinweise zur Entwicklung …" id="developmentFocus"></textarea></div>
+<div class="card"><h2>Nächste Schritte</h2><textarea placeholder="Vereinbarte Maßnahmen, Lernziele und Folgetermine …" id="finalComments"></textarea></div>
 </section>
 
 <script>
 const data = {
-
-"section1": {
-
-"Lebensmittelsicherheit und Einhaltung der Vorschriften": [
-"Hat die erforderlichen Compliance-Kurse in All Gravy abgeschlossen und kann Fragen der Lebensmittelkontrolle sicher beantworten.",
-"Hat den Kurs Clean, Safe and Legal in All Gravy erfolgreich abgeschlossen.",
-"Kontrolliert täglich die Haltbarkeitsdaten und Kennzeichnungen der in der Küche gelagerten Produkte und kommuniziert mögliche Probleme an die direkte Führungskraft.",
-"Verfügt über ein gutes Verständnis der COSHH-Vorgaben.",
-"Kann allergenhaltige Produkte korrekt und sicher in der Küche lagern.",
-"Stellt sicher, dass die Checklisten für Öffnung und Schließung täglich vollständig ausgefüllt werden."
-],
-
-"Gesundheit und Sicherheit": [
-"Achtet jederzeit auf Sicherheit in der Küche, hilft bei der Vermeidung von Unfällen und meldet mögliche Probleme an die direkte Führungskraft.",
-"Versteht die Grundlagen der Schädlingsbekämpfung, weiß, wie Schädlinge verhindert werden, und meldet Anzeichen von Schädlingsaktivität an die direkte Führungskraft.",
-"Versteht, wie eine ordentliche und sichere Lagerung im Kühlraum und Trockenlager aussieht.",
-"Versteht die Brandschutzmaßnahmen, den Sammelpunkt bei einer Evakuierung und die vorgesehenen Fluchtwege."
-],
-
-"Betriebsabläufe": [
-"Meldet Probleme mit Geräten oder erforderliche Wartungsarbeiten an die direkte Führungskraft.",
-"Stellt sicher, dass Lieferungen sorgfältig und effizient eingeräumt werden."
-]
-
-},
-
-"section2": {
-
-"Gästeerlebnis und Service": [
-"Übernimmt Verantwortung für alle täglich zugewiesenen Vorbereitungsarbeiten und führt sie mit Sorgfalt und Stolz aus.",
-"Versteht, wie die Produktspezifikationen und Spec Bibles genutzt werden, um die vorgegebenen Standards zu erreichen.",
-"Kann die Pizzeria unterstützen und verfügt über Grundkenntnisse in der Zubereitung unserer Beilagen und Salate.",
-"Kommuniziert gut mit dem Küchen- und Serviceteam, um einen reibungslosen Ablauf zu gewährleisten.",
-"Erscheint pünktlich und mit einer positiven Einstellung zu jeder Schicht, bereitet sich auf die bevorstehende Arbeit vor und unterstützt die Teammitglieder."
-],
-
-"Teamarbeit und Kommunikation": [
-"Trägt zu einer großartigen Teamatmosphäre bei und schützt die Kultur, auf die wir stolz sind.",
-"Pflegt gute Arbeitsbeziehungen zu allen Kolleginnen und Kollegen bei Pizza Pilgrims."
-]
-
-},
-
-"section3": {
-
-"Praktische Fähigkeiten": [
-"Kann gesprochenes Englisch verstehen und englische Texte lesen.",
-"Unterstützt das Serviceteam, indem Teller und Besteck für die Gäste in der Pizzeria regelmäßig aufgefüllt werden.",
-"Kann alle Mengenproduktionen und Vorbereitungsarbeiten gemäß den vorgegebenen Produktspezifikationen durchführen.",
-"Weiß, wie zerbrochenes Glas sicher entsorgt wird.",
-"Kann den Spül- und Küchenhilfebereich auch während stark frequentierter Zeiten selbstständig organisieren und betreuen."
-],
-
-"Standards": [
-"Geht niemals an einem Problem vorbei und ist stets stolz darauf, die Pizzeria in bestmöglichem Zustand zu halten.",
-"Ist jederzeit gepflegt und trägt eine saubere und korrekte Uniform.",
-"Hält den Vorbereitungs-, Abfall- und Spülbereich während der gesamten Schicht sowie beim Schließen sauber und organisiert."
-]
-
-},
-
-"section4": {
-
-"Die Geschichte von Pizza Pilgrims": [
-"Kennt die Geschichte der ursprünglichen Pilgrimage.",
-"Kennt unsere Gründer und weiß, wer sie sind und welche Aufgaben sie im Unternehmen übernehmen.",
-"Hat den Kurs First Five Shifts in All Gravy erfolgreich abgeschlossen.",
-"Versteht unseren Unternehmenszweck, unsere Säulen, B Corp und warum wir tun, was wir tun."
-]
-
-},
-
-"section5": {
-
-"Kaufmännisches Verständnis": [
-"Verfügt über ein grundlegendes Verständnis davon, wie Abfall reduziert und der Küchenchef bei einer guten Bestandskontrolle unterstützt werden kann."
-]
-
-}
-
+  "section1": [
+    "Hat die Pflichtkurse auf All Gravy abgeschlossen und kann Fragen bei einer betrieblichen Kontrolle sicher beantworten.",
+    "Hat den Kurs „Clean, Safe and Legal“ auf All Gravy abgeschlossen.",
+    "Prüft täglich die Haltbarkeit und Kennzeichnung der in der Küche gelagerten Produkte und meldet Auffälligkeiten der Führungskraft. Zeigt „Pride & Passion“, indem die Produktqualität gesichert und die Besonderheiten unserer Produkte erklärt werden.",
+    "Kennt die Vorgaben zum sicheren Umgang mit Gefahrstoffen.",
+    "Weiß, wie allergenhaltige Produkte in der Küche fachgerecht gelagert werden.",
+    "Sorgt dafür, dass die Checklisten zum Öffnen und Schließen täglich abgearbeitet werden.",
+    "Achtet in der Küche jederzeit auf Sicherheit, erkennt und vermeidet Unfallgefahren und meldet Bedenken der Führungskraft.",
+    "Kennt die Maßnahmen zur Schädlingsvorbeugung und meldet Anzeichen eines Befalls der Führungskraft.",
+    "Weiß, wie Waren im begehbaren Kühlraum und im Trockenlager übersichtlich und fachgerecht gelagert werden.",
+    "Kennt die Brandschutzmaßnahmen, die Fluchtwege und den Sammelplatz.",
+    "Meldet Gerätedefekte und Wartungsbedarf der Führungskraft.",
+    "Räumt Lieferungen sorgfältig und zügig ein."
+  ],
+  "section2": [
+    "Unterstützt das Team der Pizzeria sicher und kennt die Grundlagen für die Zubereitung unserer Beilagen und Salate.",
+    "Trägt zu einer guten Teamatmosphäre bei und pflegt die Kultur, auf die wir stolz sind.",
+    "Arbeitet mit allen Kolleginnen und Kollegen bei Pizza Pilgrims gut zusammen.",
+    "Versorgt den Pass rechtzeitig mit Tellern, sodass sie während des Service nicht ausgehen.",
+    "Reinigt Werkzeuge für Allergiebestellungen nach jedem Gebrauch vorrangig und bringt sie an ihren Platz zurück.",
+    "Holt bei Bedarf während des Service Produkte für das Team aus dem begehbaren Kühlraum.",
+    "Unterstützt das Küchenteam rechtzeitig bei allen Vorbereitungen, sodass die gesamte Karte verfügbar bleibt."
+  ],
+  "section3": [
+    "Kann Englisch sprechen und schriftliches Englisch verstehen.",
+    "Füllt im Gastraum Teller und Besteck für den Service nach.",
+    "Kann alle vorgesehenen Mengen und Komponenten für die Schicht nach Rezeptur vorbereiten.",
+    "Weiß, wie Glasscherben sicher entsorgt werden.",
+    "Kann den Spülbereich auch bei hohem Andrang eigenständig führen.",
+    "Kümmert sich um Probleme, sobald sie auffallen, und hält die Pizzeria in einem einladenden Zustand.",
+    "Tritt gepflegt auf und trägt jederzeit die vorgeschriebene, saubere Arbeitskleidung.",
+    "Hält den Abfall- und Spülbereich während der gesamten Schicht und beim Schließen in Ordnung."
+  ],
+  "section4": [
+    "Kennt die Geschichte der ursprünglichen Pilgrimage.",
+    "Kennt unsere Gründer und ihre Aufgaben.",
+    "Hat den Kurs „First Five Shifts“ auf All Gravy abgeschlossen.",
+    "Versteht unseren Unternehmenszweck, unsere Säulen und B Corp und weiß, warum wir so arbeiten.",
+    "Kennt unsere vier Werte.",
+    "Kann über die drei Hauptzutaten unserer Pizza sprechen: Mehl von Caputo, Tomaten von Solania und Fior di Latte."
+  ],
+  "section5": [
+    "Versteht die Grundlagen der Vermeidung von Warenverlusten und unterstützt die Küchenleitung bei der Bestandsführung. Lebt „Curiosity and drive“, indem nach Möglichkeiten gesucht wird, zum wirtschaftlichen Erfolg der Pizzeria beizutragen.",
+    "Sorgt dafür, dass der Spülbereich am Ende jeder Schicht sauber und rechtzeitig geschlossen ist.",
+    "Hält die Spülmaschine dauerhaft auf einem hohen Sauberkeitsstandard."
+  ]
 };
-
-function buildSection(sectionId){
-
-    const container = document.getElementById(sectionId);
-    const section = data[sectionId];
-
-    for(const heading in section){
-
-        const h = document.createElement("h3");
-        h.textContent = heading;
-        container.appendChild(h);
-
-        section[heading].forEach(text => {
-
-            const div = document.createElement("div");
-            div.className = "item";
-
-            div.innerHTML =
-                '<input type="checkbox" class="tick">' +
-                '<span>' + text + '</span>';
-
-            container.appendChild(div);
-
-        });
-    }
+function buildSection(sectionId) {
+  const container = document.getElementById(sectionId);
+  data[sectionId].forEach(text => {
+    const div = document.createElement("div");
+    div.className = "item";
+    div.innerHTML = '<input type="checkbox" class="tick"><span>' + text + '</span>';
+    container.appendChild(div);
+  });
 }
 
 Object.keys(data).forEach(buildSection);
 
 function calculate(){
-
-    const boxes = document.querySelectorAll(".tick");
-    const checked = document.querySelectorAll(".tick:checked");
-
-    const score = boxes.length
-        ? Math.round((checked.length / boxes.length) * 100)
-        : 0;
-
-    document.getElementById("score").textContent = score + "%";
+const boxes=document.querySelectorAll(".tick");
+const checked=document.querySelectorAll(".tick:checked");
+const score=boxes.length?Math.round((checked.length/boxes.length)*100):0;
+document.getElementById("score").textContent=score+"%";
 }
 
 function resetForm(){
-
-    document.querySelectorAll("input").forEach(input => {
-
-        if(input.type === "checkbox"){
-            input.checked = false;
-        }else{
-            input.value = "";
-        }
-
-    });
-
-    document.querySelectorAll("textarea").forEach(area => {
-        area.value = "";
-    });
-
-    document.getElementById("score").textContent = "0%";
+document.querySelectorAll("input").forEach(input=>{if(input.type==="checkbox"){input.checked=false}else{input.value=""}});
+document.querySelectorAll("textarea").forEach(area=>area.value="");
+document.getElementById("assessmentType").value = document.getElementById("assessmentType").defaultValue;
+document.getElementById("score").textContent="0%";
 }
 
-document.addEventListener("change", calculate);
-</script>
+document.addEventListener("change",calculate);
 
+function submitAssessment(){
+calculate();
+const requiredFields=[
+['employeeName','Name'],
+['site','Standort'],
+['assessor','Direkte Führungskraft']
+];
+for(const [id,label] of requiredFields){
+const field=document.getElementById(id);
+if(!field.value.trim()){
+alert('Bitte fülle zuerst das Feld „'+label+'“ aus.');
+field.focus();
+return;
+}
+}
+const url='https://docs.google.com/forms/d/e/1FAIpQLSc6LobBF21L8aySxavieFWM8mViKLyTvT5ENmeQz7gS08TNNA/viewform?usp=pp_url'
++'&entry.621187689='+encodeURIComponent(document.getElementById('employeeName').value)
++'&entry.1662775296='+encodeURIComponent(document.getElementById('assessmentType').value === 'Deep Dive – Küchenhilfe (Spülküche und Vorbereitung)' ? 'KP / Prep Chef Deep Dive' : document.getElementById('assessmentType').value)
++'&entry.1250435977='+encodeURIComponent(document.getElementById('site').value)
++'&entry.729805916='+encodeURIComponent(document.getElementById('assessor').value)
++'&entry.767272867='+new Date().toISOString().slice(0,10)
++'&entry.1528918085='+encodeURIComponent(document.getElementById('score').textContent.replace('%',''))
++'&entry.219193441='+encodeURIComponent(document.getElementById('developmentFocus').value)
++'&entry.906034061='+encodeURIComponent(document.getElementById('finalComments').value);
+window.open(url,'_blank');
+}
+
+</script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Deep Dive - Assistant Manager</title>
+<title>Deep Dive – Assistant Manager</title>
 <style>
 body{
 margin:0;
@@ -110,257 +110,306 @@ border:1px solid #aaa;
 }
 }
 </style>
+<link rel="stylesheet" href="../academy-theme.css">
 </head>
 <body>
 <section class="page front">
-<img src="../logo.png" class="logo" alt="Logo von Pizza Pilgrims">
+<img src="../logo.png" class="logo" alt="Pizza-Pilgrims-Logo">
 <h1>DEEP DIVE</h1>
-<h2>ASSISTANT MANAGER</h2>
+<h2>Assistant Manager</h2>
 <div class="card">
 <h2>Was ist ein Deep Dive?</h2>
-<p>
-Ein Deep Dive ist eine detaillierte Stellenbeschreibung, die Zeile für Zeile alle Verantwortlichkeiten deiner Rolle erklärt. Du kannst sie jederzeit während deiner Laufbahn nutzen, um dein Wissen zu überprüfen und dich auf den nächsten Karriereschritt vorzubereiten.
-</p>
+<p>Im Deep Dive findest du Punkt für Punkt die Aufgaben deiner Rolle. Du kannst jederzeit prüfen, was du bereits sicher beherrschst und was du vor deinem nächsten Entwicklungsschritt noch üben möchtest.</p>
 </div>
 <div class="card">
 <h2>So nutzt du den Deep Dive</h2>
-<p>
-Dieses Dokument kann als Momentaufnahme oder Arbeitsdokument genutzt werden. Drucke es aus, lies es durch und hake jede Zeile ab ✓ oder bewerte sie. Besprich gemeinsam mit deinem Vorgesetzten, welche Bereiche du bereits sicher beherrschst und welche du weiterentwickeln kannst.
-</p>
+<p>Nutze den Deep Dive für eine Standortbestimmung oder begleite damit deine Entwicklung über mehrere Schichten. Du kannst ihn ausdrucken und die Punkte abhaken oder nummerieren. Besprich mit deiner Führungskraft, was du schon sicher beherrschst und woran du als Nächstes arbeiten möchtest.</p>
+
 </div>
+
 </section>
+
 <section class="page">
-<h2>Grunddaten</h2>
+
+<h2>Angaben zur Beurteilung</h2>
+
 <div class="card">
+
 <label>Name</label>
-<input type="text">
-<label>Rolle</label>
-<input type="text" value="Assistant Manager">
+
+<input type="text" id="employeeName">
+
+<label>Position</label>
+
+<input type="text" id="assessmentType" value="Deep Dive – Assistant Manager">
+
 <label>Standort</label>
-<input type="text">
-<label>Vorgesetzter</label>
-<input type="text">
+
+<input type="text" id="site">
+
+<label>Direkte Führungskraft</label>
+
+<input type="text" id="assessor">
+
 </div>
+
 </section>
+
 <section class="page">
-<h2>Abschnitt 1 – Alles rund um Sicherheit</h2>
+
+<h2>Abschnitt 1 – Sicherheit</h2>
+
 <div id="section1"></div>
+
 </section>
+
 <section class="page">
-<h2>Abschnitt 2 – Gast, Service & Qualität</h2>
+
+<h2>Abschnitt 2 – Gäste, Service und Qualität</h2>
+
 <div id="section2"></div>
+
 </section>
+
 <section class="page">
+
 <h2>Abschnitt 3 – Praktische Fähigkeiten</h2>
+
 <div id="section3"></div>
+
 </section>
+
 <section class="page">
+
 <h2>Abschnitt 4 – Pizza Pilgrims</h2>
+
 <div id="section4"></div>
+
 </section>
+
 <section class="page">
-<h2>Abschnitt 5 – Das Geschäft</h2>
+
+<h2>Abschnitt 5 – Wirtschaftlichkeit</h2>
+
 <div id="section5"></div>
+
 </section>
+
 <section class="page">
-<h2>Zusammenfassung</h2>
+
+<h2>Auswertung</h2>
+
 <div class="card">
-<p><strong>Gesamtfortschritt:</strong></p>
+
+<p><strong>Erfüllungsgrad:</strong></p>
+
 <div class="result" id="score">0%</div>
-<button onclick="calculate()">Punktzahl berechnen</button>
+
+<button onclick="calculate()">Ergebnis berechnen</button>
+
 <button onclick="window.print()">Drucken / Als PDF speichern</button>
+
 <button onclick="resetForm()">Zurücksetzen</button>
+<button onclick="submitAssessment()">Beurteilung im Formular öffnen</button>
+
 </div>
+
 <div class="card">
-<h2>Kommentare der Führungskraft</h2>
-<textarea placeholder="Stärken, Beobachtungen und Hinweise zur Weiterentwicklung..."></textarea>
+
+<h2>Feedback der Führungskraft</h2>
+
+<textarea id="developmentFocus" placeholder="Stärken, Beobachtungen und Hinweise zur Entwicklung …"></textarea>
+
 </div>
+
 <div class="card">
+
 <h2>Nächste Schritte</h2>
-<textarea placeholder="Vereinbarte Maßnahmen, Schulungsschwerpunkte und Folgetermine..."></textarea>
+
+<textarea id="finalComments" placeholder="Vereinbarte Maßnahmen, Lernziele und Folgetermine …"></textarea>
+
 </div>
+
 </section>
+
 <script>
+
 const data = {
-  "section1": {
-    "Gesundheit und Sicherheit": [
-      "Führt regelmäßig Kontrollrundgänge durch Küche und Restaurant durch, um Sauberkeit, Sicherheit und die Einhaltung gesetzlicher Vorgaben sicherzustellen.",
-      "Übernimmt die volle Verantwortung für die Food Alert-Audits und kommuniziert Ergebnisse, Prioritäten und Maßnahmenpläne an das Führungsteam und das gesamte Team.",
-      "Versteht die Auditergebnisse im Detail, delegiert Maßnahmen wirksam und stellt sicher, dass alle Probleme zeitnah behoben werden.",
-      "Stellt sicher, dass die Pizzeria gemäß unseren HACCP-Richtlinien jederzeit sauber und sicher ist und die gesetzlichen Vorgaben erfüllt.",
-      "Stellt sicher, dass Haltbarkeitsfristen und Produktkennzeichnungen täglich kontrolliert werden.",
-      "Schult das Team in den korrekten Abläufen und erkennt verfälschte oder verlängerte Haltbarkeitsangaben sofort.",
-      "Prüft regelmäßig die Nachweise im System zur Überwachung der Lebensmittelsicherheit und überprüft die HACCP-Pläne jährlich.",
-      "Untersucht fehlerhafte oder gefälschte Temperaturaufzeichnungen und ergreift angemessene Maßnahmen.",
-      "Verfügt über fundiertes Fachwissen zu HACCP-Grundsätzen, Lebensmittelsicherheitsverfahren und der Dokumentation der Einhaltung von Vorschriften.",
-      "Stellt sicher, dass alle COSHH-Verfahren zum Umgang mit gesundheitsgefährdenden Stoffen korrekt eingehalten werden.",
-      "Stellt sicher, dass jedes Teammitglied umfassend geschult ist und die Vorschriften einhält.",
-      "Stellt sicher, dass jedes neue Teammitglied während der Einarbeitung alle erforderlichen Gefährdungsbeurteilungen durchläuft und die vorgeschriebenen Schulungen in All Gravy fristgerecht abschließt.",
-      "Schafft eine Kultur, in der Sicherheit sowohl im Service als auch in der Küche Vorrang hat.",
-      "Schult Führungskräfte und Teammitglieder, um Unfälle zu vermeiden und ausgezeichnete Standards aufrechtzuerhalten.",
-      "Meldet und bearbeitet Geräte- und Wartungsprobleme vorausschauend über das Wartungsportal und verfolgt sie bis zur Behebung nach.",
-      "Stellt sicher, dass das Gebäude innen und außen in bestmöglichem Zustand gehalten wird.",
-      "Baut gute Arbeitsbeziehungen zu Wartungstechnikern und externen Dienstleistern auf.",
-      "Stellt sicher, dass die Service- und Küchenteams Lieferungen konsequent auf Qualität, Menge und Temperatur prüfen.",
-      "Arbeitet eng mit Lieferanten, Partnern und dem Food Team zusammen, um Probleme zu lösen.",
-      "Versteht den gesamten Ablauf für den Umgang mit Allergien von Anfang bis Ende.",
-      "Stellt durch Schulung, Anleitung und sorgfältige Kontrollen sicher, dass jedes Teammitglied die Abläufe zum Umgang mit Allergien sicher befolgt.",
-      "Prüft Schädlingsbekämpfungsberichte und stellt sicher, dass auf alle Feststellungen zeitnah reagiert wird.",
-      "Kommuniziert Maßnahmen klar an das Führungsteam und stellt sicher, dass vorbeugende Maßnahmen dauerhaft umgesetzt werden.",
-      "Kann zeigen, wie alle täglichen und wöchentlichen Brandschutzkontrollen und Funktionstests durchgeführt werden.",
-      "Stellt sicher, dass jedes Teammitglied die Brandschutzverfahren, Fluchtwege und Sammelstellen kennt.",
-      "Führt alle sechs Monate eine Evakuierungsübung durch und dokumentiert sie.",
-      "Stellt sicher, dass alle täglichen Kontrollen zur Einhaltung der Vorschriften korrekt und pünktlich in Trail abgeschlossen werden.",
-      "Delegiert Aufgaben angemessen und behält dabei die Gesamtverantwortung.",
-      "Prüft regelmäßig die Nachweise zur Einhaltung der Vorschriften, um Gäste und Teammitglieder zu schützen."
-    ]
-  },
-  "section2": {
-    "Alles rund um Service, Gästeerlebnis und Pizzaqualität": [
-      "Schafft eine Kultur höchster Qualität, in der jede Pizza und jedes Gästeerlebnis den Standards von Pizza Pilgrims entspricht.",
-      "Sorgt in jeder Schicht für herausragende Leistungen im Service und in der Küche."
-    ],
-    "Pizza-Fachwissen": [
-      "Ist die erste Ansprechperson für alle Aspekte der Speisekarte und des Getränkeangebots, einschließlich Speisen, Getränken, Weinen, Bieren, Cocktails und Kaffee.",
-      "Führt regelmäßig Qualitätsprüfungen der Speisen durch, um Schulung und Weiterentwicklung rund um unsere Speisekarte zu fördern.",
-      "Plant die Einführung neuer Speisekarten vorausschauend und stellt sicher, dass Warenbestände, Schulungen und Verkostungen für das gesamte Team erfolgreich organisiert werden.",
-      "Stellt sicher, dass jede Pizza, die die Küche verlässt, den Vorgaben und Qualitätsanforderungen entspricht.",
-      "Unterstützt Führungskräfte und Köche dabei, gleichbleibende Qualität und Standards kontinuierlich zu verbessern."
-    ],
-    "Koordination an der Ausgabe und im Service": [
-      "Sorgt für eine ausgezeichnete Kommunikation zwischen Küchen- und Serviceteam.",
-      "Stellt sicher, dass Speisen zum richtigen Zeitpunkt, mit der richtigen Temperatur und entsprechend den Präsentationsstandards die Küche verlassen.",
-      "Sorgt auch unter Druck für einen ruhigen, organisierten und effizienten Service."
-    ],
-    "Schichtbesprechung": [
-      "Führt motivierende und informative Schichtbesprechungen durch, die Wissen vermitteln.",
-      "Kommuniziert die Prioritäten, wirtschaftlichen Ziele und Schwerpunkte des Tages klar."
-    ],
-    "Wir alle sind Gastgeber": [
-      "Steuert Reservierungen so, dass möglichst viele Gäste bewirtet werden können, ohne das Gästeerlebnis zu beeinträchtigen.",
-      "Nutzt Reservierungsdaten, um Personalbesetzung, zeitliche Abläufe und betriebliche Effizienz zu optimieren.",
-      "Stellt sicher, dass jeder Gast außergewöhnlich herzlich begrüßt wird."
-    ],
-    "Getränke": [
-      "Verfügt über fundiertes Fachwissen zur Getränkekarte und zu den Zubereitungsvorgaben.",
-      "Stellt bei der Zubereitung aller Getränke eine gleichbleibend hohe Qualität sicher."
-    ],
-    "Umgang mit Gästebeschwerden": [
-      "Geht professionell und souverän mit komplexen Gästeanliegen um.",
-      "Betreut das E-Mail-Postfach des Restaurants und kümmert sich um eingehende Beschwerden."
-    ],
-    "Besondere Gesten der Freundlichkeit": [
-      "Schafft durch aufmerksame und unerwartete Gesten der Großzügigkeit unvergessliche Gästeerlebnisse.",
-      "Ermutigt das gesamte Team, Gelegenheiten zu erkennen, um Gäste zu begeistern."
-    ],
-    "Ein Team, ein Traum": [
-      "Baut ein engagiertes, motiviertes und leistungsstarkes Team auf.",
-      "Bewahrt und entwickelt die Unternehmenskultur von Pizza Pilgrims weiter.",
-      "Geht jeden Tag mit gutem Beispiel voran.",
-      "Kommuniziert auf allen Ebenen des Unternehmens ausgezeichnet.",
-      "Baut starke Beziehungen zu den Teams, anderen Pizzerien und Pizza Base auf."
-    ]
-  },
-  "section3": {
-    "Kommunikation": [
-      "Passt den Kommunikationsstil an unterschiedliche Zielgruppen an, darunter Gäste, Teammitglieder, leitende Führungskräfte und externe Partner."
-    ],
-    "Systeme": [
-      "Beherrscht alle betrieblichen Systeme sicher, einschließlich Kassen, Kartenterminals, Sona, Zonal, Reservierungsplattformen und Deliveroo.",
-      "Stellt sicher, dass Führungskräfte und Teammitglieder umfassend in allen Systemen geschult sind."
-    ],
-    "Betrieb der Pizzeria": [
-      "Versteht, wie der General Manager in allen Bereichen des Servicebetriebs unterstützt werden kann.",
-      "Unterstützt bei Bedarf jede Abteilung souverän.",
-      "Hält in jedem Service herausragende betriebliche Standards aufrecht."
-    ],
-    "Personalgewinnung und Entwicklung": [
-      "Befolgt das standardisierte Einstellungsverfahren von Pizza Pilgrims und nutzt die dafür vorgesehenen Plattformen.",
-      "Stellt sicher, dass das Einstellungsverfahren den gesetzlichen Vorgaben des Vereinigten Königreichs entspricht.",
-      "Kennt sich bestens mit Pilgrims Pathways, The Academy und weiteren Instrumenten zur Entwicklung unserer Teams aus."
-    ],
-    "Mitarbeiterbeziehungen und Personalmanagement": [
-      "Verfügt über ein fundiertes Verständnis des Arbeitsrechts im Vereinigten Königreich und der Personalrichtlinien des Unternehmens und stellt sicher, dass alle Teammitglieder fair, einheitlich und rechtskonform geführt werden."
-    ]
-  },
-  "section4": {
-    "Die Pilgrimage": [
-      "Kennt die Geschichte der ursprünglichen Pilgrimage und der Pilgrimage 2.0.",
-      "Kennt die Gründer, ihren Weg und ihre Vision.",
-      "Versteht den Unternehmenszweck, die tragenden Säulen, die B Corp-Zertifizierung und die Gründe für die Arbeitsweise von Pizza Pilgrims."
-    ],
-    "Das Produkt": [
-      "Verfügt über fundiertes Fachwissen zu Teig, Rezepturen und Zubereitungsvorgaben.",
-      "Kennt die Herkunft der Zutaten und die Geschichten unserer Lieferanten.",
-      "Verfügt über umfassendes Wissen zu Weinen, Cocktails, Bieren, alkoholfreien Getränken, Kaffee und allen Produktvorgaben."
-    ],
-    "Die Menschen": [
-      "Versteht die unterstützenden Funktionen von Pizza Base und wie sie zum Erfolg der Pizzerien beitragen.",
-      "Versteht den Zweck von The Academy und fördert aktiv die Entwicklung des Teams."
-    ]
-  },
-  "section5": {
-    "Das Geschäft": [
-      "Versteht die wirtschaftliche Leistung des Restaurants.",
-      "Weiß, wie Personaleinsatz, Umsatz, Speisenqualität, Gästeerlebnis und Rentabilität zum Erfolg beitragen.",
-      "Unterstützt den General Manager bei der Erreichung wirtschaftlicher Ziele."
-    ],
-    "Lieferservice": [
-      "Versteht die Leistungskennzahlen von Deliveroo.",
-      "Kennt die Möglichkeiten für Lieferungen und Catering außerhalb der Pizzeria im lokalen Umfeld gut.",
-      "Unterstützt den General Manager und den Küchenchef bei der Erreichung betrieblicher und wirtschaftlicher Ziele."
-    ],
-    "Bewertungen": [
-      "Versteht die Bedeutung von Gästerückmeldungen.",
-      "Kann das Team dabei anleiten, die Unternehmensziele für Google-Bewertungen und deren Gesamtstimmung zu erreichen.",
-      "Kennt die wöchentlichen Bewertungsziele, die erwarteten Bewertungsnoten und weiß, wie das Team angeleitet werden kann, um die Gästezufriedenheit zu verbessern."
-    ]
-  }
+  "section1": [
+    "Kontrolliert Küche und Gastraum bei regelmäßigen Rundgängen, damit die Pizzeria gemäß unseren HACCP-Vorgaben sauber und sicher bleibt und die geltenden Vorschriften erfüllt.",
+    "Verantwortet die Food-Alert-Audits, versteht die Ergebnisse im Detail, vermittelt Prioritäten und Maßnahmen, verteilt Aufgaben und verfolgt sie, bis alle Mängel behoben sind.",
+    "Stellt sicher, dass Haltbarkeit und Kennzeichnung der Produkte täglich geprüft werden.",
+    "Leitet das Team bei den korrekten Abläufen an und erkennt manipulierte oder unzulässig verlängerte Haltbarkeitsangaben sofort.",
+    "Prüft regelmäßig die Nachweise im System für Lebensmittelsicherheit und überprüft die HACCP-Pläne jährlich.",
+    "Geht fehlerhaften oder manipulierten Temperatureinträgen nach und ergreift geeignete Maßnahmen.",
+    "Kennt die HACCP-Grundsätze, die Abläufe zur Lebensmittelsicherheit und die erforderliche Dokumentation im Detail.",
+    "Sorgt dafür, dass alle betrieblichen Vorgaben zum Umgang mit Gefahrstoffen eingehalten werden.",
+    "Stellt sicher, dass alle vollständig geschult sind und die Vorgaben einhalten, einschließlich der vorgeschriebenen Risikobeurteilungen bei der Einarbeitung und der fristgerechten Pflichtkurse auf All Gravy.",
+    "Meldet Gerätedefekte und Wartungsbedarf frühzeitig über das Wartungsportal, koordiniert die Bearbeitung und verfolgt die Fälle bis zum Abschluss.",
+    "Arbeitet verlässlich mit Wartungstechnikern und externen Dienstleistern zusammen.",
+    "Stellt sicher, dass Service und Küche bei jeder Lieferung Qualität, Menge und Temperatur prüfen.",
+    "Klärt Probleme gemeinsam mit Lieferanten, Partnern und dem Food Team.",
+    "Kennt den gesamten Ablauf bei einer Allergiemeldung.",
+    "Sorgt durch Schulung, Anleitung und sorgfältige Kontrolle dafür, dass alle Teammitglieder die Abläufe bei Allergien sicher anwenden.",
+    "Prüft Berichte zur Schädlingskontrolle und sorgt dafür, dass alle Befunde zeitnah bearbeitet werden.",
+    "Kann alle täglichen und wöchentlichen Brandschutzkontrollen und Funktionsprüfungen vorführen.",
+    "Stellt sicher, dass alle Teammitglieder die Brandschutzmaßnahmen, Fluchtwege und Sammelplätze kennen.",
+    "Führt alle sechs Monate eine Räumungsübung für den Brandfall durch und dokumentiert sie.",
+    "Prüft, ob die Aufgaben zum Öffnen und Schließen in Trail rechtzeitig erledigt wurden, und geht offenen Punkten nach."
+  ],
+  "section2": [
+    "Kann alle Speisen und Getränke auf der Karte erklären und Fragen von Gästen und Team sicher beantworten.",
+    "Führt regelmäßig Qualitätsprüfungen der Speisen durch und nutzt sie für die Schulung und Weiterentwicklung des Teams.",
+    "Teilt ansprechende Beiträge über unsere Pizza auf All Gravy.",
+    "Prüft, dass jede Pizza die Küche nach Vorgabe und in der erwarteten Qualität verlässt.",
+    "Gibt Schichtleitungen und Küchenteam konkretes Feedback zur Qualität der Speisen und hilft ihnen so, die Standards immer einheitlicher umzusetzen.",
+    "Sorgt für eine klare Abstimmung zwischen Küche und Service.",
+    "Stellt sicher, dass Speisen zum richtigen Zeitpunkt, mit der richtigen Temperatur und wie vorgegeben angerichtet die Küche verlassen.",
+    "Organisiert auch unter Druck einen ruhigen und effizienten Service.",
+    "Leitet vor jeder Stoßzeit eine ansprechende Schichtbesprechung und plant Zeit für Fragen des Teams ein.",
+    "Vermittelt die Prioritäten, wirtschaftlichen Ziele und Schwerpunkte des Tages klar.",
+    "Steuert Reservierungen so, dass möglichst viele Gäste Platz finden und der Service für sie gut bleibt.",
+    "Plant vor einer gut besuchten Schicht anhand der Reservierungen und erwarteten Laufkundschaft die Stationen, Pausen und Vertretungen.",
+    "Sorgt dafür, dass sich jeder Gast beim Ankommen besonders willkommen fühlt.",
+    "Sorgt bei der Zubereitung aller Getränke für gleichbleibende Qualität.",
+    "Klärt auch anspruchsvolle Gästeanliegen souverän und professionell.",
+    "Prüft das E-Mail-Postfach der Pizzeria, beantwortet Gästebeschwerden und verfolgt sie, bis sie geklärt sind.",
+    "Ermutigt das gesamte Team, Gelegenheiten zu erkennen, Gästen eine Freude zu machen.",
+    "Kommuniziert offen mit allen Ebenen des Unternehmens.",
+    "Pflegt gute Arbeitsbeziehungen zu den Teams, anderen Pizzerien und der Pizza Base.",
+    "Kann einen gut besuchten Service so leiten, dass die längste Wartezeit auf eine Pizza unter 20 Minuten bleibt.",
+    "Erkennt Engpässe an Empfang, Bar, Pass oder im Gastraum und teilt Unterstützung ein.",
+    "Informiert Gäste bei Verzögerungen zuverlässig über die Wartezeit und fragt nach, sobald das Essen am Tisch ist."
+  ],
+  "section3": [
+    "Stimmt die Kommunikation auf Gäste, Teammitglieder, Führungskräfte und externe Partner ab.",
+    "Beherrscht die betrieblichen Systeme, darunter Kassen, Kartenterminals, Personalplanung, Zonal, Reservierungsplattformen und Lieferplattform.",
+    "Prüft die betrieblichen Portale wöchentlich und behält Kennzahlen und versäumte Aufgaben im Blick.",
+    "Sorgt dafür, dass Führungskräfte und Teammitglieder im Umgang mit allen Systemen vollständig geschult sind.",
+    "Nutzt die vorgesehenen Plattformen und hält den Einstellungsprozess von Pizza Pilgrims ein.",
+    "Achtet bei der Personalgewinnung auf die Einhaltung der in Deutschland geltenden Rechtsvorschriften.",
+    "Begleitet neue Teammitglieder in ihrer ersten Woche anhand des Kurses auf All Gravy.",
+    "Begleitet und coacht auf Stundenbasis beschäftigte Teammitglieder auf ihrem gesamten Entwicklungsweg bis zum erfolgreichen Sign-off.",
+    "Beherrscht Pilgrims Pathways, die Academy und unsere weiteren Instrumente zur Teamentwicklung.",
+    "Kennt das deutsche Arbeitsrecht und die internen Personalrichtlinien gut und führt alle Teammitglieder fair, einheitlich und rechtskonform.",
+    "Kann die Pizzeria in Abwesenheit des General Managers leiten und weiß, wann die nächste Führungsebene einzubeziehen ist.",
+    "Kann die Pizzeria nach den vereinbarten Standards schließen und sie für die Frühschicht vorbereiten.",
+    "Gibt zum Tagesende eine klare Übergabe zu Schichtverlauf, Gästeanliegen, Geräteproblemen und offenen Aufgaben für die nächste Führungskraft.",
+    "Kann bei Bedarf Störungen an Tablets, Verbindungen und Schnittstellen beheben.",
+    "Kann eine Schichtleitung einarbeiten, sie beim Führen einer Schicht beobachten und anschließend klares Feedback geben."
+  ],
+  "section4": [
+    "Versteht die Geschichte der ursprünglichen Pilgrimage und der Pilgrimage 2.0.",
+    "Kennt die Gründer, ihren Hintergrund, ihren Werdegang und ihre Vision.",
+    "Versteht unseren Unternehmenszweck, unsere Säulen und die B-Corp-Zertifizierung und kann erklären, warum Pizza Pilgrims so arbeitet.",
+    "Verfügt über Fachwissen zu Teig, Rezepten und Produktvorgaben.",
+    "Kennt die Herkunft unserer Zutaten und die Geschichten unserer Lieferanten gut.",
+    "Kennt unsere Weine, Cocktails, Biere, alkoholfreien Getränke und Kaffees sowie alle zugehörigen Produktvorgaben gut.",
+    "Kennt die Funktionen der Pizza Base und weiß, wie sie die Pizzerien unterstützen.",
+    "Kann den Sign-off für die Rolle der Schichtleitung durchführen.",
+    "Kennt Pilgrims Pathways und nutzt Deep Dives und Development Tracker, um die Entwicklung von Teammitgliedern zu unterstützen.",
+    "Versteht den Zweck der Academy und fördert die Entwicklung des Teams aktiv.",
+    "Kennt unsere sechs zentralen Verhaltensweisen und kann für jede ein Beispiel aus dem Alltag der Pizzeria nennen.",
+    "Kennt unsere vier Werte und kann anhand eines Beispiels erklären, wie einer davon im eigenen Team gelebt wurde."
+  ],
+  "section5": [
+    "Versteht die wichtigsten Positionen der Gewinn- und Verlustrechnung und weiß, wodurch sie beeinflusst werden.",
+    "Versteht die Umsatz- und Personalbudgets und weiß, wie sie gesteuert werden.",
+    "Versteht die beeinflussbaren Kosten und unterstützt die Steuerung von Kosten und Gewinn.",
+    "Kann den Personalbedarf prognostizieren und Dienstpläne anhand des erwarteten Umsatzes erstellen.",
+    "Plant die Woche so, dass operative Aufgaben und Führungsaufgaben rechtzeitig erledigt werden.",
+    "Hält Fristen für zentrale Führungsaufgaben wie Inventurabschluss und Dienstplanung zuverlässig ein.",
+    "Versteht die Kennzahlen des Lieferpartners.",
+    "Kennt die Möglichkeiten für Liefergeschäft und externes Catering in der Umgebung gut.",
+    "Kann das Team so führen, dass die Unternehmensziele für Google-Rezensionen und die darin ausgedrückte Gästestimmung erreicht werden.",
+    "Kennt die Wochenziele für Rezensionen und die angestrebten Bewertungen und kann das Team anleiten, die Gästezufriedenheit zu verbessern.",
+    "Kann die Montagsinventur durchführen, Abweichungen untersuchen und vor dem Abschluss eine Nachzählung organisieren.",
+    "Vergleicht während der Schicht Ist-Umsatz und tatsächlichen Personaleinsatz mit der Prognose im Personalplanungssystem und passt bei Bedarf die Stunden an.",
+    "Stellt die Wochenzahlen zusammen, erklärt die Ursachen des Ergebnisses und vereinbart mit dem Team eine konkrete Maßnahme."
+  ]
 };
-function buildSection(sectionId){
-const container = document.getElementById(sectionId);
-const section = data[sectionId];
-for(const heading in section){
-const h = document.createElement("h3");
-h.textContent = heading;
-container.appendChild(h);
-section[heading].forEach(text => {
-const div = document.createElement("div");
-div.className = "item";
-const checkbox = document.createElement("input");
-checkbox.type = "checkbox";
-checkbox.className = "tick";
-const span = document.createElement("span");
-span.textContent = text;
-div.appendChild(checkbox);
-div.appendChild(span);
-container.appendChild(div);
-});
+
+function buildSection(sectionId) {
+  const container = document.getElementById(sectionId);
+  data[sectionId].forEach(text => {
+    const item = document.createElement("div");
+    item.className = "item";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.className = "tick";
+
+    const span = document.createElement("span");
+    span.textContent = text;
+    item.appendChild(checkbox);
+    item.appendChild(span);
+    container.appendChild(item);
+  });
 }
-}
+
 Object.keys(data).forEach(buildSection);
+
 function calculate(){
+
 const boxes = document.querySelectorAll(".tick");
+
 const checked = document.querySelectorAll(".tick:checked");
+
 const score = boxes.length
+
 ? Math.round((checked.length / boxes.length) * 100)
+
 : 0;
+
 document.getElementById("score").textContent = score + "%";
+
 }
+
 function resetForm(){
+
 document.querySelectorAll("input").forEach(input => {
+
 if(input.type === "checkbox"){
+
 input.checked = false;
+
 }else{
+
 input.value = "";
+
 }
+
 });
+
 document.querySelectorAll("textarea").forEach(area => {
+
 area.value = "";
+
 });
+
+document.getElementById("assessmentType").value = document.getElementById("assessmentType").defaultValue;
 document.getElementById("score").textContent = "0%";
+
 }
+
 document.addEventListener("change", calculate);
+
+function submitAssessment(){
+calculate();
+const url='https://docs.google.com/forms/d/e/1FAIpQLSc6LobBF21L8aySxavieFWM8mViKLyTvT5ENmeQz7gS08TNNA/viewform?usp=pp_url'
++'&entry.621187689='+encodeURIComponent(document.getElementById('employeeName').value)
++'&entry.1662775296='+encodeURIComponent(document.getElementById('assessmentType').value === 'Deep Dive – Assistant Manager' ? 'Assistant Manager Deep Dive' : document.getElementById('assessmentType').value)
++'&entry.1250435977='+encodeURIComponent(document.getElementById('site').value)
++'&entry.729805916='+encodeURIComponent(document.getElementById('assessor').value)
++'&entry.767272867='+new Date().toISOString().slice(0,10)
++'&entry.1528918085='+encodeURIComponent(document.getElementById('score').textContent.replace('%',''))
++'&entry.219193441='+encodeURIComponent(document.getElementById('developmentFocus').value)
++'&entry.906034061='+encodeURIComponent(document.getElementById('finalComments').value);
+window.open(url,'_blank');
+}
+
 </script>
+
 </body>
+
 </html>
